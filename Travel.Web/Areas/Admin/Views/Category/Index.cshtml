@@ -1,0 +1,58 @@
+@model List<ResultCategoryDto>
+@{
+    ViewData["Title"] = "Kategoriler";
+    ViewData["ActiveNav"] = "categories";
+}
+
+<div class="crumb"><a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Dashboard</a> / <span class="cur">Kategoriler</span></div>
+<div class="page-intro"><div><h1>Kategoriler</h1><p>Tur kategorilerini yönetin.</p></div></div>
+
+<div class="row g-3">
+  <div class="col-lg-4">
+    <div class="card-x" style="padding:1.3rem">
+      <h3 style="font-family:'Sora';font-weight:700;color:var(--navy);font-size:1.05rem">Yeni Kategori</h3>
+      <form asp-area="Admin" asp-controller="Category" asp-action="Create" method="post" class="mt-3">
+        @Html.AntiForgeryToken()
+        <div class="field"><label>Ad (TR)</label><input class="ctrl" name="NameTr" required></div>
+        <div class="field"><label>Ad (EN)</label><input class="ctrl" name="NameEn"></div>
+        <div class="field"><label>Slug</label><input class="ctrl" name="Slug" placeholder="kultur-turu"></div>
+        <button type="submit" class="btn-teal w-100">Ekle</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="card-x">
+      <div class="tbl-wrap">
+        <table class="tx">
+          <thead><tr><th>Ad</th><th>Slug</th><th>Tur Sayısı</th><th style="width:120px">İşlem</th></tr></thead>
+          <tbody>
+            @foreach (var c in Model)
+            {
+              <tr>
+                <td>
+                  <form asp-area="Admin" asp-controller="Category" asp-action="Update" method="post" class="d-flex gap-2 m-0" id="cat-@c.Id">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="Id" value="@c.Id" />
+                    <input class="ctrl" name="NameTr" value="@c.NameTr" style="min-width:120px">
+                    <input class="ctrl" name="NameEn" value="@c.NameEn" placeholder="EN" style="min-width:100px">
+                  </form>
+                </td>
+                <td><input class="ctrl" form="cat-@c.Id" name="Slug" value="@c.Slug" style="min-width:120px"></td>
+                <td><span class="cat-pill">@c.TourCount</span></td>
+                <td>
+                  <button type="submit" form="cat-@c.Id" class="btn-soft">Kaydet</button>
+                  <form asp-area="Admin" asp-controller="Category" asp-action="Delete" method="post" class="d-inline m-0" onsubmit="return confirm('Silinsin mi?');">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@c.Id" />
+                    <button type="submit" class="btn-clear" style="width:auto;padding:.35rem .7rem">Sil</button>
+                  </form>
+                </td>
+              </tr>
+            }
+            @if (!Model.Any()) { <tr><td colspan="4" class="text-muted p-3">Kategori yok.</td></tr> }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

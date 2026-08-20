@@ -1,8 +1,136 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model HomeViewModel
+@{
+    ViewData["Title"] = "Dünyayı Keşfet";
+    ViewData["ActiveNav"] = "home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<header class="hero">
+  <div class="container hero-content">
+    <div class="eyebrow mb-3">Travelio ile keşfet</div>
+    <h1>Dünyayı Keşfetmeye Hazır Mısın?</h1>
+    <p class="lead">Avrupa'nın ikonik şehirlerinden Uzak Doğu'nun benzersiz rotalarına kadar unutulmaz deneyimler seni bekliyor.</p>
+
+    <form class="search-box" asp-controller="Tours" asp-action="Index" method="get">
+      <div class="row g-0 align-items-center">
+        <div class="col-md-4 search-field">
+          <label>Destinasyon</label>
+          <input class="control" name="Search" placeholder="Nereye gidelim?" />
+        </div>
+        <div class="col-md-4 search-field">
+          <label>Tarih</label>
+          <input class="control" type="date" name="Date" />
+        </div>
+        <div class="col-md-4 p-2">
+          <button class="btn-teal" type="submit">Turları Ara</button>
+        </div>
+      </div>
+    </form>
+
+    <div class="stats-row">
+      <div class="stat"><b>48+</b><span>Destinasyon</span></div>
+      <div class="stat"><b>1.200+</b><span>Rehberli Tur</span></div>
+      <div class="stat"><b>92.000</b><span>Mutlu Gezgin</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="turlar">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-end mb-5">
+      <div class="section-head">
+        <div class="eyebrow">Popüler rotalar</div>
+        <h2>En Çok Tercih Edilen Turlar</h2>
+        <p>Gezginlerin en çok rezervasyon yaptığı, özenle planlanmış rotalar.</p>
+      </div>
+      <a asp-controller="Tours" asp-action="Index" class="btn btn-teal d-none d-md-inline-block mt-3">Tüm turları gör</a>
+    </div>
+
+    <div class="row g-4">
+      @if (Model.PopularTours.Any())
+      {
+        foreach (var t in Model.PopularTours)
+        {
+          <partial name="_TourCard" model="t" />
+        }
+      }
+      else
+      {
+        <div class="col-12"><div class="empty-state"><h3>Henüz tur bulunmuyor.</h3><p>MongoDB bağlantısını ve seed verisini kontrol edin.</p></div></div>
+      }
+    </div>
+  </div>
+</section>
+
+<section id="destinasyonlar" class="dest-section">
+  <div class="container">
+    <div class="section-head mb-5">
+      <div class="eyebrow">İlham veren şehirler</div>
+      <h2>Popüler Destinasyonlar</h2>
+      <p>Milyonlarca gezginin tekrar tekrar dönmek istediği rüya şehirler.</p>
+    </div>
+    <div class="row g-4">
+      @foreach (var d in Model.Destinations)
+      {
+        <div class="col-lg-3 col-md-6">
+          <a class="dest-card" asp-controller="Tours" asp-action="Index" asp-route-Country="@d.Country">
+            <img src="@d.ImageUrl" alt="@d.City" />
+            <div class="dest-cap"><h3>@d.City</h3><span>@d.Country</span></div>
+          </a>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section id="hakkimizda">
+  <div class="container">
+    <div class="section-head mb-5">
+      <div class="eyebrow">Neden biz</div>
+      <h2>Neden Travelio?</h2>
+      <p>Sadece bir tur değil, baştan sona düşünülmüş bir seyahat deneyimi.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4"><div class="why-card"><div class="why-ico">📍</div><h4>Özenle Seçilmiş Rotalar</h4><p>Her tur, yerel uzmanlarımız tarafından test edilmiş gerçek deneyimlerden oluşur.</p></div></div>
+      <div class="col-md-4"><div class="why-card"><div class="why-ico">✓</div><h4>Gizli Ücret Yok</h4><p>Gördüğün fiyat ödediğin fiyattır. Konaklama, ulaşım ve rehberlik şeffaf şekilde sunulur.</p></div></div>
+      <div class="col-md-4"><div class="why-card"><div class="why-ico">☎</div><h4>7/24 Yanındayız</h4><p>Seyahatin boyunca Türkçe destek ekibimiz tek mesaj uzağında.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="yorumlar" style="background:#fff">
+  <div class="container">
+    <div class="section-head mb-5">
+      <div class="eyebrow">Gezgin yorumları</div>
+      <h2>Gezginler Ne Diyor?</h2>
+    </div>
+    <div class="row g-4">
+      @foreach (var c in Model.RecentComments)
+      {
+        var ini = string.Concat(c.UserFullName.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(p => char.ToUpper(p[0])));
+        <div class="col-md-4">
+          <div class="review-card">
+            <div class="review-stars">@(new string('★', c.Rating))<span style="color:#d8cfc0">@(new string('★', 5 - c.Rating))</span></div>
+            <p>@c.Text</p>
+            <div class="review-user">
+              <div class="av">@ini</div>
+              <div><b>@c.UserFullName</b><span>@c.TourTitle</span></div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section id="iletisim">
+  <div class="container">
+    <div class="cta-wrap text-center">
+      <div class="eyebrow" style="color:#7fe3e3">Sıradaki durak sensin</div>
+      <h2 class="mt-2">Bir Sonraki Maceran Bir Tık Uzağında</h2>
+      <p>Hayalindeki rotayı seç, gerisini Travelio'ya bırak.</p>
+      <div class="mt-4 d-flex gap-3 justify-content-center flex-wrap">
+        <a asp-controller="Tours" asp-action="Index" class="btn btn-teal">Turları Keşfet</a>
+      </div>
+    </div>
+  </div>
+</section>

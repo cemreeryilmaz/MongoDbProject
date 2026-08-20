@@ -1,0 +1,122 @@
+@model List<AdminTourRowDto>
+@{
+    ViewData["Title"] = "Tur Yönetimi";
+    ViewData["ActiveNav"] = "tours";
+    var filter = ViewBag.Filter as TourFilterDto ?? new TourFilterDto();
+    string StatusClass(TourStatus s) => s switch { TourStatus.Active => "b-ok", TourStatus.Passive => "b-pasif", _ => "b-taslak" };
+    string StatusText(TourStatus s) => s switch { TourStatus.Active => "Aktif", TourStatus.Passive => "Pasif", _ => "Taslak" };
+}
+
+<div class="crumb"><a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Dashboard</a> / <span class="cur">Turlar</span></div>
+<div class="page-intro">
+  <div>
+    <h1>Tur Yönetimi</h1>
+    <p>Travelio'daki tüm turları görüntüleyebilir, filtreleyebilir ve yönetebilirsiniz.</p>
+  </div>
+  <a asp-area="Admin" asp-controller="Tour" asp-action="Create" class="btn-teal">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    Yeni Tur Ekle
+  </a>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-4"><div class="kpi"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v12H3z"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div><div><div class="num">@ViewBag.TotalTours</div><div class="lab">Toplam Tur</div></div></div></div>
+  <div class="col-6 col-lg-4"><div class="kpi"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><div class="num">@ViewBag.ActiveTours</div><div class="lab">Aktif Tur</div></div></div></div>
+  <div class="col-6 col-lg-4"><div class="kpi"><div class="ic gray"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/></svg></div><div><div class="num">@ViewBag.PassiveTours</div><div class="lab">Pasif Tur</div></div></div></div>
+</div>
+
+<form method="get" class="card-x filter-bar mb-3">
+  <div class="row g-2 align-items-center">
+    <div class="col-lg-5 col-md-6">
+      <div class="f-search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" name="Search" value="@filter.Search" placeholder="Tur adı veya destinasyon ara...">
+      </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+      <select class="f-select" name="Sort">
+        <option value="">Sıralama: Varsayılan</option>
+        <option value="price-asc" selected="@(filter.Sort == "price-asc")">Fiyat ↑</option>
+        <option value="price-desc" selected="@(filter.Sort == "price-desc")">Fiyat ↓</option>
+        <option value="rating" selected="@(filter.Sort == "rating")">Puan</option>
+      </select>
+    </div>
+    <div class="col-lg-2 col-md-6"><button class="btn-teal w-100" type="submit">Filtrele</button></div>
+    <div class="col-lg-2 col-md-6"><a class="btn-clear d-block text-center" asp-action="Index">Temizle</a></div>
+  </div>
+</form>
+
+<div class="result-line"><b>@Model.Count</b> tur listeleniyor</div>
+
+<div class="card-x mb-3">
+  <div class="tbl-wrap">
+    <table class="tx">
+      <thead>
+        <tr>
+          <th>Tur</th><th>Kategori</th><th>Süre</th><th>Fiyat</th><th>Yaklaşan Tarih</th><th>Kontenjan</th><th>Rezervasyon</th><th>Durum</th><th style="width:56px">İşlemler</th>
+        </tr>
+      </thead>
+      <tbody>
+        @foreach (var t in Model)
+        {
+          var pct = t.Quota > 0 ? Math.Min(100, (int)Math.Round(t.ReservedCount * 100.0 / t.Quota)) : 0;
+          var cc = t.Quota > 0 && t.ReservedCount >= t.Quota ? "full" : (pct >= 85 ? "high" : "");
+          <tr>
+            <td>
+              <div class="tour-cell">
+                <img src="@t.CoverImage" alt="@t.Title">
+                <div><b>@t.Title</b><span>@t.Country</span></div>
+              </div>
+            </td>
+            <td><span class="cat-pill">@t.CategoryName</span></td>
+            <td class="muted-cell">@t.DurationDays G / @t.DurationNights Ge</td>
+            <td><span class="amount">@t.Price.ToString("N0") TL</span></td>
+            <td class="muted-cell">@(t.UpcomingDate?.ToString("dd MMM yyyy") ?? "-")</td>
+            <td>
+              <div class="cap">
+                <div class="cap-top">@t.ReservedCount / @t.Quota @(cc == "full" ? "· Dolu" : "")</div>
+                <div class="cap-track"><div class="cap-fill @cc" style="width:@pct%"></div></div>
+              </div>
+            </td>
+            <td style="font-weight:600">@t.ReservedCount</td>
+            <td><span class="badge-x @StatusClass(t.Status)">@StatusText(t.Status)</span></td>
+            <td>
+              <div class="dropdown">
+                <button class="act-btn" data-bs-toggle="dropdown" aria-label="İşlemler">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li><a class="dropdown-item" asp-area="" asp-controller="Tours" asp-action="Detail" asp-route-id="@t.Id" target="_blank">Görüntüle</a></li>
+                  <li><a class="dropdown-item" asp-area="Admin" asp-controller="Tour" asp-action="Update" asp-route-id="@t.Id">Düzenle</a></li>
+                  <li>
+                    <form asp-area="Admin" asp-controller="Tour" asp-action="ToggleStatus" method="post" class="m-0">
+                      @Html.AntiForgeryToken()
+                      <input type="hidden" name="id" value="@t.Id" />
+                      <button type="submit" class="dropdown-item">@(t.Status == TourStatus.Active ? "Pasif Yap" : "Aktif Yap")</button>
+                    </form>
+                  </li>
+                  <li>
+                    <form asp-area="Admin" asp-controller="Tour" asp-action="Delete" method="post" class="m-0" onsubmit="return confirm('Bu turu silmek istediğinize emin misiniz?');">
+                      @Html.AntiForgeryToken()
+                      <input type="hidden" name="id" value="@t.Id" />
+                      <button type="submit" class="dropdown-item danger">Sil</button>
+                    </form>
+                  </li>
+                </ul>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  @if (!Model.Any())
+  {
+    <div class="empty">
+      <div class="eic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+      <h3>Tur bulunamadı</h3>
+      <p>Arama veya filtre kriterlerinizi değiştirerek tekrar deneyebilirsiniz.</p>
+      <a class="btn-teal" style="margin:0 auto" asp-action="Index">Filtreleri Temizle</a>
+    </div>
+  }
+</div>

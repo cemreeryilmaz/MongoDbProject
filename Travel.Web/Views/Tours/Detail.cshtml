@@ -1,0 +1,376 @@
+@model TourDetailViewModel
+@{
+    ViewData["Title"] = Model.Tour.Title;
+    ViewData["ActiveNav"] = "tours";
+    var t = Model.Tour;
+    var isAuth = User?.Identity?.IsAuthenticated ?? false;
+    var upcoming = t.Dates.Where(d => d.StartDate >= DateTime.Today).OrderBy(d => d.StartDate).ToList();
+    var firstDate = upcoming.FirstOrDefault();
+}
+
+<div class="container">
+  <div class="crumb">
+    <a asp-controller="Home" asp-action="Index">Ana Sayfa</a> / <a asp-controller="Tours" asp-action="Index">Turlar</a> / <span class="cur">@t.Title</span>
+  </div>
+
+  <div class="detail-head">
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+      <div>
+        <div class="cat-line">@t.Country · @t.CategoryName</div>
+        <h1>@t.Title</h1>
+        <div class="head-meta">
+          <span class="rating"><span class="star">★</span> @t.AverageRating.ToString("0.0")</span>
+          <span>@t.ReviewsCount değerlendirme</span>
+          <span class="dot-sep"></span>
+          <span>@t.DurationDays Gün / @t.DurationNights Gece</span>
+          @if (!string.IsNullOrEmpty(t.Route))
+          {
+            <span class="dot-sep"></span>
+            <span>@t.Route</span>
+          }
+        </div>
+      </div>
+      <div class="head-actions">
+        <form asp-controller="Favorite" asp-action="Toggle" method="post" class="m-0">
+          @Html.AntiForgeryToken()
+          <input type="hidden" name="tourId" value="@t.Id" />
+          <input type="hidden" name="returnUrl" value="@(Context.Request.Path)" />
+          <button type="submit" class="icon-btn @(Model.IsFavorite ? "on" : "")">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+            @(Model.IsFavorite ? "Kaydedildi" : "Kaydet")
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="gallery">
+    <div class="row">
+      <div class="col-lg-6">
+        <div class="g-wrap"><img class="g-img g-main" src="@t.CoverImage" alt="@t.Title" /></div>
+      </div>
+      <div class="col-lg-6">
+        <div class="row">
+          @foreach (var img in t.Gallery.Take(4))
+          {
+            <div class="col-6"><div class="g-wrap"><img class="g-img g-small" src="@img" alt="@t.Title" /></div></div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container body-section">
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="content-block">
+        <h2>Tur Hakkında</h2>
+        <p>@t.Description</p>
+      </div>
+
+      @if (t.Highlights.Any())
+      {
+        <div class="content-block">
+          <h2>Turun Öne Çıkanları</h2>
+          <ul class="hl-list">
+            @foreach (var h in t.Highlights)
+            {
+              <li><span class="hl-ico">✓</span>@h</li>
+            }
+          </ul>
+        </div>
+      }
+
+      @if (t.Itinerary.Any())
+      {
+        <div class="content-block">
+          <h2>Gün Gün Tur Programı</h2>
+          <div id="itinerary">
+            @foreach (var d in t.Itinerary.OrderBy(x => x.DayNumber))
+            {
+              <div class="itin-item">
+                <div class="itin-head" onclick="this.parentElement.querySelector('.itin-body').classList.toggle('d-none')">
+                  <span class="day-tag">@d.DayNumber. GÜN</span>
+                  <span class="itin-title">@d.Title</span>
+                </div>
+                <div class="itin-body">
+                  <div class="itin-inner">
+                    <p>@d.Description</p>
+                    <div class="itin-tags">
+                      <span>🏨 @d.City</span>
+                      @if (!string.IsNullOrEmpty(d.Transport)) { <span>🚌 @d.Transport</span> }
+                      @if (!string.IsNullOrEmpty(d.Meal)) { <span>🍽️ @d.Meal</span> }
+                    </div>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+
+      <div class="content-block">
+        <div class="row g-4">
+          <div class="col-md-6">
+            <h2>Fiyata Dahil Olanlar</h2>
+            <ul class="inc-list">
+              @foreach (var i in t.Includes)
+              {
+                <li><span class="inc-yes">✓</span>@i</li>
+              }
+            </ul>
+          </div>
+          <div class="col-md-6">
+            <h2>Fiyata Dahil Olmayanlar</h2>
+            <ul class="inc-list">
+              @foreach (var e in t.Excludes)
+              {
+                <li><span class="inc-no">✕</span>@e</li>
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <h2>Tur Bilgileri</h2>
+        <div class="info-grid">
+          <div class="info-cell"><div class="k">Tur Süresi</div><div class="v">@t.DurationDays Gün / @t.DurationNights Gece</div></div>
+          <div class="info-cell"><div class="k">Başlangıç Şehri</div><div class="v">@(string.IsNullOrEmpty(t.StartCity) ? "-" : t.StartCity)</div></div>
+          <div class="info-cell"><div class="k">Ulaşım</div><div class="v">@(string.IsNullOrEmpty(t.Transport) ? "-" : t.Transport)</div></div>
+          <div class="info-cell"><div class="k">Konaklama</div><div class="v">@(string.IsNullOrEmpty(t.Accommodation) ? "-" : t.Accommodation)</div></div>
+          <div class="info-cell"><div class="k">Rehber Dili</div><div class="v">@(string.IsNullOrEmpty(t.GuideLanguage) ? "-" : t.GuideLanguage)</div></div>
+          <div class="info-cell"><div class="k">Grup Büyüklüğü</div><div class="v">@(string.IsNullOrEmpty(t.GroupSize) ? "-" : t.GroupSize)</div></div>
+          <div class="info-cell"><div class="k">Vize</div><div class="v">@(string.IsNullOrEmpty(t.Visa) ? "-" : t.Visa)</div></div>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <h2>Misafir Yorumları</h2>
+        <div class="rev-summary mb-3">
+          <div class="rev-score">
+            <div class="num">@Model.Rating.Average.ToString("0.0")</div>
+            <div class="stars">★★★★★</div>
+            <div class="cnt">@Model.Rating.Total değerlendirme</div>
+          </div>
+          <div class="rev-bars">
+            @for (int s = 5; s >= 1; s--)
+            {
+              <div class="bar-row"><span class="lab">@s yıldız</span><div class="bar-track"><div class="bar-fill" style="width:@(Model.Rating.PercentFor(s))%"></div></div><span class="pct">%@Model.Rating.PercentFor(s)</span></div>
+            }
+          </div>
+        </div>
+
+        @foreach (var c in Model.Comments)
+        {
+          var ini = string.Concat(c.UserFullName.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(p => char.ToUpper(p[0])));
+          <div class="review-item">
+            <div class="rev-user">
+              <div class="av">@ini</div>
+              <div><b>@c.UserFullName</b><span class="sub">@c.CreatedDate.ToString("dd MMMM yyyy")</span></div>
+              <span class="rev-stars">@(new string('★', c.Rating))<span class="off">@(new string('★', 5 - c.Rating))</span></span>
+            </div>
+            <p>@c.Text</p>
+          </div>
+        }
+
+        <div class="write-box">
+          <b>Bu Tura Katıldın mı?</b>
+          @if (isAuth)
+          {
+            <form asp-controller="Comment" asp-action="Create" method="post" class="mt-2">
+              @Html.AntiForgeryToken()
+              <input type="hidden" name="TourId" value="@t.Id" />
+              <div class="book-label" style="margin-top:.5rem">Puanın</div>
+              <div id="starPicker" class="mb-2">
+                @for (int i = 1; i <= 5; i++)
+                {
+                  <span class="star-pick" data-v="@i">★</span>
+                }
+              </div>
+              <input type="hidden" name="Rating" id="ratingInput" value="5" />
+              <textarea name="Text" class="form-control" style="border-radius:14px;min-height:90px" placeholder="Tur deneyimini birkaç cümleyle anlat..."></textarea>
+              <button class="btn-teal mt-2" type="submit" style="padding:.6rem 1.4rem">Yorumu Gönder</button>
+            </form>
+          }
+          else
+          {
+            <p class="mt-1">Yorum yapmak için <a asp-controller="Account" asp-action="Login" style="color:var(--teal-dark);font-weight:600">giriş yap</a>.</p>
+          }
+        </div>
+      </div>
+
+      <div class="content-block">
+        <h2>Tur Hakkında Sorular</h2>
+        @foreach (var q in Model.Questions)
+        {
+          var ini = string.Concat(q.UserFullName.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(p => char.ToUpper(p[0])));
+          <div class="qa-item">
+            <div class="qa-q">
+              <span class="qa-avatar">@ini</span>
+              <div><div class="who">@q.UserFullName</div><div class="txt">@q.QuestionText</div></div>
+            </div>
+            @if (!string.IsNullOrEmpty(q.AnswerText))
+            {
+              <div class="qa-a"><span class="brand-mini">Travelio</span><span class="txt">@q.AnswerText</span></div>
+            }
+          </div>
+        }
+
+        @if (isAuth)
+        {
+          <form asp-controller="Question" asp-action="Ask" method="post" class="mt-3">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="TourId" value="@t.Id" />
+            <div class="book-label" style="margin-top:0">Bu tur hakkında merak ettiğin bir şey mi var?</div>
+            <textarea name="QuestionText" class="form-control" style="border-radius:14px;min-height:90px;background:var(--cream)" placeholder="Sorunu yaz..."></textarea>
+            <button class="btn-teal mt-2" type="submit" style="padding:.6rem 1.4rem">Soru Gönder</button>
+          </form>
+        }
+        else
+        {
+          <p class="mt-2">Soru sormak için <a asp-controller="Account" asp-action="Login" style="color:var(--teal-dark);font-weight:600">giriş yap</a>.</p>
+        }
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="book-sticky">
+        <div class="book-card">
+          <div class="price-top">
+            <small>Kişi başı</small>
+            <div class="big">@t.Price.ToString("N0") <span>TL</span></div>
+            <div class="price-note text-muted" style="font-size:.78rem">Vergiler ve belirtilen hizmetler dahildir.</div>
+          </div>
+
+          @if (firstDate == null)
+          {
+            <p class="mt-3 text-muted">Bu tur için uygun tarih bulunmuyor.</p>
+          }
+          else if (!isAuth)
+          {
+            <div class="book-label">Tur Tarihi</div>
+            @foreach (var d in upcoming)
+            {
+              <div class="date-opt"><span class="d">@d.StartDate.ToString("dd MMM") - @d.EndDate.ToString("dd MMM yyyy")</span><span class="left">@d.RemainingQuota kontenjan</span></div>
+            }
+            <a asp-controller="Account" asp-action="Login" class="btn-teal d-block text-center text-white" style="margin-top:1rem">Rezervasyon için giriş yap</a>
+          }
+          else
+          {
+            <form asp-controller="Reservation" asp-action="Create" method="post" id="bookForm">
+              @Html.AntiForgeryToken()
+              <input type="hidden" name="TourId" value="@t.Id" />
+              <input type="hidden" name="FullName" value="@User.GetFullName()" />
+              <input type="hidden" name="Email" value="@User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value" />
+              <input type="hidden" name="Phone" value="-" />
+
+              <div class="book-label">Tur Tarihi</div>
+              <div id="dateOptions">
+                @{ var first = true; }
+                @foreach (var d in upcoming)
+                {
+                  <label class="date-opt @(first ? "sel" : "")" data-price="@t.Price">
+                    <span class="d">@d.StartDate.ToString("dd MMM") - @d.EndDate.ToString("dd MMM yyyy")</span>
+                    <input type="radio" name="TourDateId" value="@d.Id" @(first ? "checked" : "") style="display:none" />
+                    <span class="left">@d.RemainingQuota kontenjan</span>
+                  </label>
+                  first = false;
+                }
+              </div>
+
+              <div class="book-label">Kişi Sayısı</div>
+              <div class="counter-row">
+                <div class="cl"><b>Yetişkin</b><span>12 yaş ve üzeri</span></div>
+                <div class="counter">
+                  <button type="button" onclick="chg('adult',-1)">−</button>
+                  <span class="val" id="adultVal">1</span>
+                  <button type="button" onclick="chg('adult',1)">+</button>
+                </div>
+              </div>
+              <input type="hidden" name="AdultCount" id="adultInput" value="1" />
+              <div class="counter-row">
+                <div class="cl"><b>Çocuk</b><span>2 - 11 yaş</span></div>
+                <div class="counter">
+                  <button type="button" onclick="chg('child',-1)">−</button>
+                  <span class="val" id="childVal">0</span>
+                  <button type="button" onclick="chg('child',1)">+</button>
+                </div>
+              </div>
+              <input type="hidden" name="ChildCount" id="childInput" value="0" />
+
+              <div class="summary">
+                <div class="row-line"><span id="adultLine">1 Yetişkin</span><b id="adultSum"></b></div>
+                <div class="row-line" id="childRow" style="display:none"><span id="childLine"></span><b id="childSum"></b></div>
+                <div class="total"><span>Toplam</span><b id="grandTotal"></b></div>
+              </div>
+
+              <button class="btn-teal" type="submit">Rezervasyon Yap</button>
+            </form>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  @if (Model.Similar.Any())
+  {
+    <div class="mt-4">
+      <h2 style="font-family:'Sora';font-weight:700;font-size:1.6rem;color:var(--navy);margin-bottom:1.4rem">Bunları da Beğenebilirsin</h2>
+      <div class="row g-4">
+        @foreach (var s in Model.Similar)
+        {
+          <partial name="_TourCard" model="s" />
+        }
+      </div>
+    </div>
+  }
+</div>
+
+@section Scripts {
+<script>
+  // itinerary: keep first open
+  document.querySelectorAll('#itinerary .itin-body').forEach((b,i)=>{ if(i!==0) b.classList.add('d-none'); });
+
+  // star picker
+  const ratingInput = document.getElementById('ratingInput');
+  document.querySelectorAll('.star-pick').forEach(s=>{
+    s.addEventListener('click',()=>{
+      const v = +s.dataset.v; if(ratingInput) ratingInput.value = v;
+      document.querySelectorAll('.star-pick').forEach(x=> x.classList.toggle('on', +x.dataset.v <= v));
+    });
+  });
+  document.querySelectorAll('.star-pick').forEach(x=> x.classList.add('on'));
+
+  // booking
+  const UNIT = @t.Price.ToString(System.Globalization.CultureInfo.InvariantCulture);
+  let adult = 1, child = 0;
+  const childPrice = ()=> Math.round(UNIT*0.6);
+  const fmt = n => n.toLocaleString('tr-TR') + ' TL';
+  function chg(type,delta){
+    if(type==='adult') adult = Math.max(1, adult+delta);
+    else child = Math.max(0, child+delta);
+    update();
+  }
+  function update(){
+    const av=document.getElementById('adultVal'); if(!av) return;
+    av.textContent=adult; document.getElementById('childVal').textContent=child;
+    document.getElementById('adultInput').value=adult;
+    document.getElementById('childInput').value=child;
+    const aSum=adult*UNIT, cSum=child*childPrice();
+    document.getElementById('adultLine').textContent=adult+' Yetişkin';
+    document.getElementById('adultSum').textContent=fmt(aSum);
+    const cr=document.getElementById('childRow');
+    if(child>0){ cr.style.display='flex'; document.getElementById('childLine').textContent=child+' Çocuk'; document.getElementById('childSum').textContent=fmt(cSum);} else cr.style.display='none';
+    document.getElementById('grandTotal').textContent=fmt(aSum+cSum);
+  }
+  document.querySelectorAll('.date-opt').forEach(opt=>{
+    opt.addEventListener('click',()=>{
+      document.querySelectorAll('.date-opt').forEach(o=>o.classList.remove('sel'));
+      opt.classList.add('sel'); const r=opt.querySelector('input'); if(r) r.checked=true;
+    });
+  });
+  update();
+</script>
+}

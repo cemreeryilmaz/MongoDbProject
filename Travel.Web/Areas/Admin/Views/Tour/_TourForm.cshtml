@@ -1,0 +1,157 @@
+@model CreateTourDto
+@{
+    var categories = ViewBag.Categories as List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem> ?? new();
+    var destinations = ViewBag.Destinations as List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem> ?? new();
+}
+
+<div asp-validation-summary="All" class="val-banner show" style="@(ViewData.ModelState.IsValid ? "display:none" : "")"></div>
+
+<div class="sec">
+  <div class="sec-head">
+    <h2><span class="sec-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span> Temel Bilgiler</h2>
+    <p>Turun adı, açıklaması, kategori ve destinasyon bilgileri.</p>
+  </div>
+  <div class="row g-3">
+    <div class="col-md-6 field"><label>Tur Adı (TR) <span class="req">*</span></label><input class="ctrl" asp-for="TitleTr" placeholder="Örn. Roma & Toskana Keşfi"></div>
+    <div class="col-md-6 field"><label>Tur Adı (EN)</label><input class="ctrl" asp-for="TitleEn" placeholder="e.g. Rome & Tuscany"></div>
+    <div class="col-md-6 field"><label>Kısa Açıklama (TR)</label><textarea class="ctrl" rows="2" asp-for="ShortDescriptionTr"></textarea></div>
+    <div class="col-md-6 field"><label>Kısa Açıklama (EN)</label><textarea class="ctrl" rows="2" asp-for="ShortDescriptionEn"></textarea></div>
+    <div class="col-md-6 field"><label>Tur Açıklaması (TR)</label><textarea class="ctrl" rows="4" asp-for="DescriptionTr"></textarea></div>
+    <div class="col-md-6 field"><label>Tur Açıklaması (EN)</label><textarea class="ctrl" rows="4" asp-for="DescriptionEn"></textarea></div>
+    <div class="col-md-6 field">
+      <label>Kategori <span class="req">*</span></label>
+      <select class="ctrl" asp-for="CategoryId" asp-items="categories"><option value="">Kategori Seçiniz</option></select>
+    </div>
+    <div class="col-md-6 field">
+      <label>Destinasyon <span class="req">*</span></label>
+      <select class="ctrl" asp-for="DestinationId" asp-items="destinations"><option value="">Destinasyon Seçiniz</option></select>
+    </div>
+    <div class="col-md-6 field"><label>Ülke</label><input class="ctrl" asp-for="Country" placeholder="İtalya"></div>
+    <div class="col-md-6 field"><label>Şehir</label><input class="ctrl" asp-for="City" placeholder="Roma"></div>
+    <div class="col-12 field"><label>Tur Rotası</label><input class="ctrl" asp-for="Route" placeholder="Roma · Vatikan · Floransa · Pisa · Toskana"></div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-head">
+    <h2><span class="sec-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span> Fiyat & Detaylar</h2>
+    <p>Satış fiyatı, süre ve tur bilgileri.</p>
+  </div>
+  <div class="row g-3">
+    <div class="col-6 col-lg-3 field"><label>Kişi Başı Fiyat <span class="req">*</span></label><div class="input-group-x"><input class="ctrl" asp-for="Price" type="number" step="0.01" style="padding-right:2.6rem"><span class="suffix">TL</span></div></div>
+    <div class="col-3 col-lg-2 field"><label>Gün <span class="req">*</span></label><input class="ctrl" asp-for="DurationDays" type="number" min="1"></div>
+    <div class="col-3 col-lg-2 field"><label>Gece</label><input class="ctrl" asp-for="DurationNights" type="number" min="0"></div>
+    <div class="col-6 col-lg-5 field"><label>Grup Büyüklüğü</label><input class="ctrl" asp-for="GroupSize" placeholder="12-28 kişi"></div>
+    <div class="col-md-4 field"><label>Başlangıç Şehri</label><input class="ctrl" asp-for="StartCity" placeholder="İstanbul"></div>
+    <div class="col-md-4 field"><label>Ulaşım</label><input class="ctrl" asp-for="Transport" placeholder="Uçak + Otobüs"></div>
+    <div class="col-md-4 field"><label>Konaklama</label><input class="ctrl" asp-for="Accommodation" placeholder="4 Yıldızlı Oteller"></div>
+    <div class="col-md-6 field"><label>Rehber Dili</label><input class="ctrl" asp-for="GuideLanguage" placeholder="Türkçe"></div>
+    <div class="col-md-6 field"><label>Vize Bilgisi</label><input class="ctrl" asp-for="Visa" placeholder="Schengen Vizesi"></div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-head">
+    <h2><span class="sec-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span> Tur Tarihleri <span class="req">*</span></h2>
+    <p>Aynı tur için birden fazla kalkış tarihi ekleyebilirsiniz.</p>
+  </div>
+  <div id="dateList">
+    @for (int i = 0; i < Model.Dates.Count; i++)
+    {
+      <div class="drow">
+        <div class="field"><label>Başlangıç</label><input type="date" class="ctrl" name="Dates[@i].StartDate" value="@(Model.Dates[i].StartDate?.ToString("yyyy-MM-dd"))"></div>
+        <div class="field"><label>Bitiş</label><input type="date" class="ctrl" name="Dates[@i].EndDate" value="@(Model.Dates[i].EndDate?.ToString("yyyy-MM-dd"))"></div>
+        <div class="field" style="max-width:120px"><label>Kontenjan</label><input type="number" min="1" class="ctrl" name="Dates[@i].Quota" value="@Model.Dates[i].Quota"></div>
+        <button type="button" class="del-mini" onclick="this.closest('.drow').remove()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button>
+      </div>
+    }
+  </div>
+  <button type="button" class="btn-add" onclick="addDate()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Yeni Tarih Ekle</button>
+</div>
+
+<div class="sec">
+  <div class="sec-head">
+    <h2><span class="sec-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span> Gün Gün Tur Programı</h2>
+    <p>Misafirlerin tur detay sayfasında göreceği günlük programı oluşturun.</p>
+  </div>
+  <div id="dayList">
+    @for (int i = 0; i < Model.Itinerary.Count; i++)
+    {
+      <div class="drow" style="flex-wrap:wrap">
+        <div class="field" style="max-width:90px"><label>Gün</label><input type="number" min="1" class="ctrl" name="Itinerary[@i].DayNumber" value="@Model.Itinerary[i].DayNumber"></div>
+        <div class="field"><label>Başlık (TR)</label><input class="ctrl" name="Itinerary[@i].TitleTr" value="@Model.Itinerary[i].TitleTr"></div>
+        <div class="field"><label>Şehir</label><input class="ctrl" name="Itinerary[@i].City" value="@Model.Itinerary[i].City"></div>
+        <div class="field" style="flex-basis:100%"><label>Açıklama (TR)</label><textarea class="ctrl" rows="2" name="Itinerary[@i].DescriptionTr">@Model.Itinerary[i].DescriptionTr</textarea></div>
+        <div class="field"><label>Ulaşım</label><input class="ctrl" name="Itinerary[@i].Transport" value="@Model.Itinerary[i].Transport"></div>
+        <div class="field"><label>Öğün</label><input class="ctrl" name="Itinerary[@i].Meal" value="@Model.Itinerary[i].Meal"></div>
+        <button type="button" class="del-mini" onclick="this.closest('.drow').remove()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button>
+      </div>
+    }
+  </div>
+  <button type="button" class="btn-add" onclick="addDay()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Yeni Gün Ekle</button>
+</div>
+
+<div class="sec">
+  <div class="sec-head">
+    <h2><span class="sec-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span> Hizmetler & Öne Çıkanlar</h2>
+    <p>Her satıra bir madde gelecek şekilde girin.</p>
+  </div>
+  <div class="row g-4">
+    <div class="col-lg-6 field"><label>Fiyata Dahil Olanlar</label><textarea class="ctrl" rows="5" asp-for="IncludesText" placeholder="Gidiş-dönüş uçak bileti&#10;Otel konaklaması&#10;Kahvaltılar"></textarea></div>
+    <div class="col-lg-6 field"><label>Fiyata Dahil Olmayanlar</label><textarea class="ctrl" rows="5" asp-for="ExcludesText" placeholder="Müze giriş ücretleri&#10;Öğle ve akşam yemekleri"></textarea></div>
+    <div class="col-lg-6 field"><label>Öne Çıkanlar</label><textarea class="ctrl" rows="5" asp-for="HighlightsText" placeholder="Kolezyum turu&#10;Vatikan&#10;Toskana kasabaları"></textarea></div>
+    <div class="col-lg-6 field"><label>Galeri Görselleri (URL, her satıra bir tane)</label><textarea class="ctrl" rows="5" asp-for="GalleryText" placeholder="https://...jpg"></textarea></div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-head">
+    <h2><span class="sec-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span> Görseller & Yayın</h2>
+    <p>Kapak görseli ve turun yayın durumu.</p>
+  </div>
+  <div class="row g-3">
+    <div class="col-md-8 field"><label>Kapak Görseli (URL)</label><input class="ctrl" asp-for="CoverImage" placeholder="https://...jpg"></div>
+    <div class="col-md-4 field"><label>Rozet</label><input class="ctrl" asp-for="Badge" placeholder="Çok Satan / Yeni"></div>
+    <div class="col-md-4 field">
+      <label>Durum</label>
+      <select class="ctrl" asp-for="Status">
+        <option value="0">Aktif</option>
+        <option value="1">Pasif</option>
+        <option value="2">Taslak</option>
+      </select>
+    </div>
+    <div class="col-md-4 field">
+      <label>Öne Çıkan</label>
+      <div class="switch-row" style="margin-top:.2rem"><div class="sl"><b>Ana sayfada öne çıkar</b></div><div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" asp-for="IsFeatured"></div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let dIdx = @Model.Dates.Count;
+  let itIdx = @Model.Itinerary.Count;
+  function addDate(){
+    const html = `<div class="drow">
+      <div class="field"><label>Başlangıç</label><input type="date" class="ctrl" name="Dates[${dIdx}].StartDate"></div>
+      <div class="field"><label>Bitiş</label><input type="date" class="ctrl" name="Dates[${dIdx}].EndDate"></div>
+      <div class="field" style="max-width:120px"><label>Kontenjan</label><input type="number" min="1" class="ctrl" name="Dates[${dIdx}].Quota" value="20"></div>
+      <button type="button" class="del-mini" onclick="this.closest('.drow').remove()">✕</button>
+    </div>`;
+    document.getElementById("dateList").insertAdjacentHTML("beforeend", html); dIdx++;
+  }
+  function addDay(){
+    const n = document.querySelectorAll("#dayList .drow").length + 1;
+    const html = `<div class="drow" style="flex-wrap:wrap">
+      <div class="field" style="max-width:90px"><label>Gün</label><input type="number" min="1" class="ctrl" name="Itinerary[${itIdx}].DayNumber" value="${n}"></div>
+      <div class="field"><label>Başlık (TR)</label><input class="ctrl" name="Itinerary[${itIdx}].TitleTr"></div>
+      <div class="field"><label>Şehir</label><input class="ctrl" name="Itinerary[${itIdx}].City"></div>
+      <div class="field" style="flex-basis:100%"><label>Açıklama (TR)</label><textarea class="ctrl" rows="2" name="Itinerary[${itIdx}].DescriptionTr"></textarea></div>
+      <div class="field"><label>Ulaşım</label><input class="ctrl" name="Itinerary[${itIdx}].Transport"></div>
+      <div class="field"><label>Öğün</label><input class="ctrl" name="Itinerary[${itIdx}].Meal"></div>
+      <button type="button" class="del-mini" onclick="this.closest('.drow').remove()">✕</button>
+    </div>`;
+    document.getElementById("dayList").insertAdjacentHTML("beforeend", html); itIdx++;
+  }
+  if(@Model.Dates.Count == 0) addDate();
+  if(@Model.Itinerary.Count == 0) addDay();
+</script>

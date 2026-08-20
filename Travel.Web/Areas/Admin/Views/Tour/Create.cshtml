@@ -1,0 +1,19 @@
+@model CreateTourDto
+@{
+    ViewData["Title"] = "Yeni Tur Ekle";
+    ViewData["ActiveNav"] = "tours";
+}
+
+<div class="crumb"><a asp-area="Admin" asp-controller="Tour" asp-action="Index">Turlar</a> / <span class="cur">Yeni Tur</span></div>
+<div class="page-intro"><div><h1>Yeni Tur Ekle</h1><p>Yeni bir tur oluşturun; tarihleri, programı ve hizmetleri tanımlayın.</p></div></div>
+
+<form asp-area="Admin" asp-controller="Tour" asp-action="Create" method="post">
+  @Html.AntiForgeryToken()
+  <partial name="_TourForm" model="Model" />
+  <div class="action-bar">
+    <div class="btns">
+      <a asp-action="Index" class="btn-ghost">İptal</a>
+      <button type="submit" class="btn-teal">Turu Kaydet</button>
+    </div>
+  </div>
+</form>

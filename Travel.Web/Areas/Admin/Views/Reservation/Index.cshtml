@@ -1,0 +1,102 @@
+@model List<ResultReservationDto>
+@{
+    ViewData["Title"] = "Rezervasyonlar";
+    ViewData["ActiveNav"] = "reservations";
+    var filter = ViewBag.Filter as ReservationFilterDto ?? new ReservationFilterDto();
+    var tours = ViewBag.Tours as List<AdminTourRowDto> ?? new();
+    string Badge(ReservationStatus s) => s switch { ReservationStatus.Confirmed => "b-ok", ReservationStatus.Cancelled => "b-cancel", _ => "b-wait" };
+    string BadgeText(ReservationStatus s) => s switch { ReservationStatus.Confirmed => "Onaylandı", ReservationStatus.Cancelled => "İptal Edildi", _ => "Bekliyor" };
+    string Ini(string n) => string.Concat(n.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(p => char.ToUpper(p[0])));
+}
+
+<div class="crumb"><a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Dashboard</a> / <span class="cur">Rezervasyonlar</span></div>
+<div class="page-intro"><div><h1>Rezervasyonlar</h1><p>Tüm rezervasyonları görüntüleyin, durumlarını güncelleyin ve katılımcı raporu alın.</p></div></div>
+
+<form method="get" class="card-x filter-bar mb-3">
+  <div class="row g-2 align-items-center">
+    <div class="col-lg-4 col-md-6">
+      <select class="f-select" name="TourId">
+        <option value="">Tüm Turlar</option>
+        @foreach (var t in tours)
+        {
+          <option value="@t.Id" selected="@(filter.TourId == t.Id)">@t.Title</option>
+        }
+      </select>
+    </div>
+    <div class="col-lg-3 col-md-6">
+      <select class="f-select" name="Status">
+        <option value="">Tüm Durumlar</option>
+        <option value="0" selected="@(filter.Status == ReservationStatus.Pending)">Bekliyor</option>
+        <option value="1" selected="@(filter.Status == ReservationStatus.Confirmed)">Onaylandı</option>
+        <option value="2" selected="@(filter.Status == ReservationStatus.Cancelled)">İptal Edildi</option>
+      </select>
+    </div>
+    <div class="col-lg-2 col-md-4"><input type="date" class="f-select" name="Date" value="@(filter.Date?.ToString("yyyy-MM-dd"))"></div>
+    <div class="col-lg-1 col-md-4"><button class="btn-teal w-100" type="submit">Filtrele</button></div>
+    <div class="col-lg-2 col-md-4"><a class="btn-clear d-block text-center" asp-action="Index">Temizle</a></div>
+  </div>
+</form>
+
+<div class="card-x filter-bar mb-3">
+  <div class="d-flex flex-wrap align-items-center gap-2">
+    <b style="color:var(--navy);font-family:'Sora'">Katılımcı Raporu:</b>
+    <span class="muted-cell">Seçili tur için</span>
+    @if (!string.IsNullOrEmpty(filter.TourId))
+    {
+      <a class="btn-soft" asp-area="Admin" asp-controller="Report" asp-action="Excel" asp-route-tourId="@filter.TourId" target="_blank">Excel İndir</a>
+      <a class="btn-soft" asp-area="Admin" asp-controller="Report" asp-action="Pdf" asp-route-tourId="@filter.TourId" target="_blank">PDF İndir</a>
+    }
+    else
+    {
+      <span class="muted-cell">Rapor almak için yukarıdan bir tur seçip filtreleyin.</span>
+    }
+  </div>
+</div>
+
+<div class="result-line"><b>@Model.Count</b> rezervasyon listeleniyor</div>
+
+<div class="card-x mb-3">
+  <div class="tbl-wrap">
+    <table class="tx">
+      <thead><tr><th>Rezervasyon No</th><th>Misafir</th><th>Tur</th><th>Tarih</th><th>Kişi</th><th>Tutar</th><th>Durum</th><th>İşlem</th></tr></thead>
+      <tbody>
+        @foreach (var r in Model)
+        {
+          <tr>
+            <td><span class="res-no">@r.ReservationNo</span></td>
+            <td><div class="guest"><span class="av">@Ini(r.FullName)</span><div><b>@r.FullName</b><br /><span class="muted-cell" style="font-size:.78rem">@r.Email</span></div></div></td>
+            <td>@r.TourTitle</td>
+            <td class="muted-cell">@r.StartDate.ToString("dd MMM yyyy")</td>
+            <td>@r.AdultCount Y @(r.ChildCount > 0 ? $"+ {r.ChildCount} Ç" : "")</td>
+            <td><span class="amount">@r.TotalPrice.ToString("N0") TL</span></td>
+            <td><span class="badge-x @Badge(r.Status)">@BadgeText(r.Status)</span></td>
+            <td>
+              <div class="dropdown">
+                <button class="act-btn" data-bs-toggle="dropdown">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  @foreach (var st in new[] { ReservationStatus.Confirmed, ReservationStatus.Pending, ReservationStatus.Cancelled })
+                  {
+                    <li>
+                      <form asp-area="Admin" asp-controller="Reservation" asp-action="SetStatus" method="post" class="m-0">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@r.Id" />
+                        <input type="hidden" name="status" value="@((int)st)" />
+                        <button type="submit" class="dropdown-item">@BadgeText(st) yap</button>
+                      </form>
+                    </li>
+                  }
+                </ul>
+              </div>
+            </td>
+          </tr>
+        }
+        @if (!Model.Any())
+        {
+          <tr><td colspan="8" class="text-muted p-4 text-center">Rezervasyon bulunamadı.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
