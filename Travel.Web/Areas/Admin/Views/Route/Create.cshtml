@@ -1,0 +1,36 @@
+﻿@model CreateRouteDto
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Yeni Rota Ekle</h1>
+
+<form method="post">
+    <label>Görsel Url</label>
+    <input asp-for="ImageUrl" class="form-control" />
+    <span asp-validation-for="ImageUrl" class="text-danger"></span>
+    <br />
+
+    <label>Ülke</label>
+    <input asp-for="Country" class="form-control" />
+    <span asp-validation-for="Country" class="text-danger"></span>
+    <br />
+
+    <label>Şehir</label>
+    <input asp-for="City" class="form-control" />
+    <span asp-validation-for="City" class="text-danger"></span>
+    <br />
+
+    <label>Tur Süresi</label>
+    <input asp-for="Duration" class="form-control" />
+    <span asp-validation-for="Duration" class="text-danger"></span>
+    <br />
+
+    <label>Fiyat</label>
+    <input asp-for="Price" class="form-control" />
+    <span asp-validation-for="Price" class="text-danger"></span>
+    <br />
+
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+</form>
