@@ -1,16 +1,16 @@
 @model ToursListViewModel
 @{
-    ViewData["Title"] = "Turlar";
+    ViewData["Title"] = L["Turlar"];
     ViewData["ActiveNav"] = "tours";
     var f = Model.Filter;
 }
 
 <header class="page-head">
   <div class="container">
-    <div class="breadcrumbz mb-3"><a asp-controller="Home" asp-action="Index">Ana Sayfa</a> · Turlar</div>
-    <div class="eyebrow">Dünyayı keşfet</div>
-    <h1>Hayalindeki Turu Bul</h1>
-    <p>Avrupa'nın ikonik şehirlerinden Uzak Doğu'nun büyüleyici rotalarına kadar sana uygun seyahati keşfet.</p>
+    <div class="breadcrumbz mb-3"><a asp-controller="Home" asp-action="Index">@L["Ana Sayfa"]</a> · @L["Turlar"]</div>
+    <div class="eyebrow">@L["Dünyayı keşfet"]</div>
+    <h1>@L["Hayalindeki Turu Bul"]</h1>
+    <p>@L["Avrupa'nın ikonik şehirlerinden Uzak Doğu'nun büyüleyici rotalarına kadar sana uygun seyahati keşfet."]</p>
   </div>
 </header>
 
@@ -21,21 +21,21 @@
         <div class="col-lg-3">
           <div class="sticky-side">
             <div class="filter-card">
-              <h2>Turları Filtrele</h2>
-              <p class="filter-sub">Sana en uygun rotayı bulmak için daralt.</p>
+              <h2>@L["Turları Filtrele"]</h2>
+              <p class="filter-sub">@L["Sana en uygun rotayı bulmak için daralt."]</p>
 
               <div class="filter-group">
-                <h3>Tur Ara</h3>
+                <h3>@L["Tur Ara"]</h3>
                 <div class="search-wrap">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                  <input type="text" name="Search" value="@f.Search" placeholder="Tur veya destinasyon ara" />
+                  <input type="text" name="Search" value="@f.Search" placeholder="@L["Tur veya destinasyon ara"]" />
                 </div>
               </div>
 
               <div class="filter-group">
-                <h3>Destinasyon</h3>
+                <h3>@L["Destinasyon"]</h3>
                 <select name="Country" class="form-select">
-                  <option value="">Tümü</option>
+                  <option value="">@L["Tümü"]</option>
                   @foreach (var c in Model.Countries)
                   {
                     <option value="@c" selected="@(f.Country == c)">@c</option>
@@ -44,9 +44,9 @@
               </div>
 
               <div class="filter-group">
-                <h3>Kategori</h3>
+                <h3>@L["Kategori"]</h3>
                 <select name="CategoryId" class="form-select">
-                  <option value="">Tümü</option>
+                  <option value="">@L["Tümü"]</option>
                   @foreach (var c in Model.Categories)
                   {
                     <option value="@c.Id" selected="@(f.CategoryId == c.Id)">@c.Name (@c.Count)</option>
@@ -55,7 +55,7 @@
               </div>
 
               <div class="filter-group">
-                <h3>Fiyat Aralığı</h3>
+                <h3>@L["Fiyat Aralığı"]</h3>
                 <div class="d-flex gap-2">
                   <input type="number" name="MinPrice" value="@(f.MinPrice)" class="form-control" placeholder="Min" />
                   <input type="number" name="MaxPrice" value="@(f.MaxPrice)" class="form-control" placeholder="Max" />
@@ -63,18 +63,18 @@
               </div>
 
               <div class="filter-group">
-                <h3>Min. Değerlendirme</h3>
+                <h3>@L["Min. Değerlendirme"]</h3>
                 <select name="MinRating" class="form-select">
-                  <option value="">Farketmez</option>
-                  <option value="4.5" selected="@(f.MinRating == 4.5)">4.5 ve üzeri</option>
-                  <option value="4.0" selected="@(f.MinRating == 4.0)">4.0 ve üzeri</option>
-                  <option value="3.5" selected="@(f.MinRating == 3.5)">3.5 ve üzeri</option>
+                  <option value="">@L["Farketmez"]</option>
+                  <option value="4.5" selected="@(f.MinRating == 4.5)">@L["4.5 ve üzeri"]</option>
+                  <option value="4.0" selected="@(f.MinRating == 4.0)">@L["4.0 ve üzeri"]</option>
+                  <option value="3.5" selected="@(f.MinRating == 3.5)">@L["3.5 ve üzeri"]</option>
                 </select>
               </div>
 
               <div class="filter-actions">
-                <button class="btn-teal" type="submit">Filtreleri Uygula</button>
-                <a class="clear-link" asp-action="Index">Filtreleri Temizle</a>
+                <button class="btn-teal" type="submit">@L["Filtreleri Uygula"]</button>
+                <a class="clear-link" asp-action="Index">@L["Filtreleri Temizle"]</a>
               </div>
             </div>
           </div>
@@ -83,16 +83,16 @@
         <div class="col-lg-9">
           <div class="toolbar">
             <div>
-              <h2>Turlar</h2>
-              <div class="count"><span>@Model.Tours.Count</span> tur bulundu</div>
+              <h2>@L["Turlar"]</h2>
+              <div class="count"><span>@Model.Tours.Count</span> @L["tur bulundu"]</div>
             </div>
             <div class="sort-wrap">
-              <label class="d-none d-sm-block">Sırala:</label>
+              <label class="d-none d-sm-block">@L["Sırala:"]</label>
               <select name="Sort" onchange="this.form.submit()">
-                <option value="" selected="@(string.IsNullOrEmpty(f.Sort))">Önerilen</option>
-                <option value="rating" selected="@(f.Sort == "rating")">En Yüksek Puan</option>
-                <option value="price-asc" selected="@(f.Sort == "price-asc")">Fiyat: Düşükten Yükseğe</option>
-                <option value="price-desc" selected="@(f.Sort == "price-desc")">Fiyat: Yüksekten Düşüğe</option>
+                <option value="" selected="@(string.IsNullOrEmpty(f.Sort))">@L["Önerilen"]</option>
+                <option value="rating" selected="@(f.Sort == "rating")">@L["En Yüksek Puan"]</option>
+                <option value="price-asc" selected="@(f.Sort == "price-asc")">@L["Fiyat: Düşükten Yükseğe"]</option>
+                <option value="price-desc" selected="@(f.Sort == "price-desc")">@L["Fiyat: Yüksekten Düşüğe"]</option>
               </select>
             </div>
           </div>
@@ -110,9 +110,9 @@
           {
             <div class="empty-state">
               <div class="ico">🔍</div>
-              <h3>Aradığın kriterlere uygun tur bulunamadı.</h3>
-              <p>Filtreleri biraz gevşetmeyi dene ya da tümünü temizleyerek yeniden başla.</p>
-              <a class="btn-teal" asp-action="Index">Filtreleri Temizle</a>
+              <h3>@L["Aradığın kriterlere uygun tur bulunamadı."]</h3>
+              <p>@L["Filtreleri biraz gevşetmeyi dene ya da tümünü temizleyerek yeniden başla."]</p>
+              <a class="btn-teal" asp-action="Index">@L["Filtreleri Temizle"]</a>
             </div>
           }
         </div>

@@ -68,6 +68,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
 
 // Localization (TR / EN)
 builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+builder.Services.AddSingleton<Travel.Web.Services.Localization.IUiLocalizer, Travel.Web.Services.Localization.UiLocalizer>();
 
 builder.Services.AddControllersWithViews()
     .AddViewLocalization()

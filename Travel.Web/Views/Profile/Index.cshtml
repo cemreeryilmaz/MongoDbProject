@@ -1,7 +1,7 @@
 @model ProfileViewModel
 @using Travel.Web.Entities
 @{
-    ViewData["Title"] = "Profilim";
+    ViewData["Title"] = L["Profilim"];
     ViewData["ActiveNav"] = "profile";
     var u = Model.User;
     var initials = string.Concat((u.FirstName + " " + u.LastName).Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(p => char.ToUpper(p[0])));
@@ -24,10 +24,10 @@
 }
 
 <div class="container prof-head">
-  <div class="crumb"><a asp-controller="Home" asp-action="Index">Ana Sayfa</a> / <span class="cur">Profilim</span></div>
-  <div class="eyebrow">Hesabım</div>
-  <h1>Profilim</h1>
-  <p>Seyahatlerini, favorilerini ve Travelio deneyimini buradan yönetebilirsin.</p>
+  <div class="crumb"><a asp-controller="Home" asp-action="Index">@L["Ana Sayfa"]</a> / <span class="cur">@L["Profilim"]</span></div>
+  <div class="eyebrow">@L["Hesabım"]</div>
+  <h1>@L["Profilim"]</h1>
+  <p>@L["Seyahatlerini, favorilerini ve Travelio deneyimini buradan yönetebilirsin."]</p>
 </div>
 
 <div class="container pb-5">
@@ -40,16 +40,16 @@
             <div style="min-width:0"><b>@u.FullName</b><span>@u.Email</span></div>
           </div>
           <div class="side-menu">
-            <button class="side-link" data-pane="overview" onclick="go('overview')">🧭 Genel Bakış</button>
-            <button class="side-link" data-pane="profile" onclick="go('profile')">👤 Profil Bilgilerim</button>
-            <button class="side-link" data-pane="trips" onclick="go('trips')">🧳 Turlarım</button>
-            <button class="side-link" data-pane="favorites" onclick="go('favorites')">♥ Favorilerim</button>
-            <button class="side-link" data-pane="reviews" onclick="go('reviews')">💬 Yorumlarım</button>
-            <button class="side-link" data-pane="questions" onclick="go('questions')">❓ Sorularım</button>
+            <button class="side-link" data-pane="overview" onclick="go('overview')">🧭 @L["Genel Bakış"]</button>
+            <button class="side-link" data-pane="profile" onclick="go('profile')">👤 @L["Profil Bilgilerim"]</button>
+            <button class="side-link" data-pane="trips" onclick="go('trips')">🧳 @L["Turlarım"]</button>
+            <button class="side-link" data-pane="favorites" onclick="go('favorites')">♥ @L["Favorilerim"]</button>
+            <button class="side-link" data-pane="reviews" onclick="go('reviews')">💬 @L["Yorumlarım"]</button>
+            <button class="side-link" data-pane="questions" onclick="go('questions')">❓ @L["Sorularım"]</button>
             <div class="side-sep"></div>
             <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
               @Html.AntiForgeryToken()
-              <button type="submit" class="side-link logout">⎋ Çıkış Yap</button>
+              <button type="submit" class="side-link logout">⎋ @L["Çıkış Yap"]</button>
             </form>
           </div>
         </div>
@@ -59,41 +59,41 @@
     <div class="col-lg-9">
       <!-- OVERVIEW -->
       <div class="pane" data-pane="overview">
-        <div class="pane-head"><h1>Merhaba @u.FirstName 👋</h1><p>Seyahatlerine ve favorilerine göz atabilirsin.</p></div>
+        <div class="pane-head"><h1>@L["Merhaba"] @u.FirstName 👋</h1><p>@L["Seyahatlerine ve favorilerine göz atabilirsin."]</p></div>
         <div class="row g-3 mb-4">
-          <div class="col-6 col-md-3"><div class="stat-card"><div class="ico">🧳</div><div class="num">@upcoming.Count</div><div class="lab">Yaklaşan Tur</div></div></div>
-          <div class="col-6 col-md-3"><div class="stat-card"><div class="ico">✓</div><div class="num">@completed.Count</div><div class="lab">Tamamlanan Tur</div></div></div>
-          <div class="col-6 col-md-3"><div class="stat-card"><div class="ico">♥</div><div class="num">@Model.Favorites.Count</div><div class="lab">Favori Tur</div></div></div>
-          <div class="col-6 col-md-3"><div class="stat-card"><div class="ico">💬</div><div class="num">@Model.Comments.Count</div><div class="lab">Yorum</div></div></div>
+          <div class="col-6 col-md-3"><div class="stat-card"><div class="ico">🧳</div><div class="num">@upcoming.Count</div><div class="lab">@L["Yaklaşan Tur"]</div></div></div>
+          <div class="col-6 col-md-3"><div class="stat-card"><div class="ico">✓</div><div class="num">@completed.Count</div><div class="lab">@L["Tamamlanan Tur"]</div></div></div>
+          <div class="col-6 col-md-3"><div class="stat-card"><div class="ico">♥</div><div class="num">@Model.Favorites.Count</div><div class="lab">@L["Favori Tur"]</div></div></div>
+          <div class="col-6 col-md-3"><div class="stat-card"><div class="ico">💬</div><div class="num">@Model.Comments.Count</div><div class="lab">@L["Yorum"]</div></div></div>
         </div>
       </div>
 
       <!-- PROFILE -->
       <div class="pane" data-pane="profile">
-        <div class="pane-head"><h1>Profil Bilgilerim</h1><p>Kişisel bilgilerini buradan güncelleyebilirsin.</p></div>
+        <div class="pane-head"><h1>@L["Profil Bilgilerim"]</h1><p>@L["Kişisel bilgilerini buradan güncelleyebilirsin."]</p></div>
         <div class="card-soft">
           <form asp-controller="Profile" asp-action="UpdateProfile" method="post">
             @Html.AntiForgeryToken()
             <div class="row g-3">
-              <div class="col-md-6 field"><label>Ad</label><input name="FirstName" value="@u.FirstName" /></div>
-              <div class="col-md-6 field"><label>Soyad</label><input name="LastName" value="@u.LastName" /></div>
-              <div class="col-md-6 field"><label>E-posta</label><input type="email" name="Email" value="@u.Email" /></div>
-              <div class="col-md-6 field"><label>Telefon</label><input name="Phone" value="@u.Phone" /></div>
-              <div class="col-md-6 field"><label>Doğum Tarihi</label><input type="date" name="BirthDate" value="@(u.BirthDate?.ToString("yyyy-MM-dd"))" /></div>
-              <div class="col-md-6 field"><label>Şehir</label><input name="City" value="@u.City" /></div>
-              <div class="col-md-6 field"><label>Ülke</label><input name="Country" value="@u.Country" /></div>
+              <div class="col-md-6 field"><label>@L["Ad"]</label><input name="FirstName" value="@u.FirstName" /></div>
+              <div class="col-md-6 field"><label>@L["Soyad"]</label><input name="LastName" value="@u.LastName" /></div>
+              <div class="col-md-6 field"><label>@L["E-posta"]</label><input type="email" name="Email" value="@u.Email" /></div>
+              <div class="col-md-6 field"><label>@L["Telefon"]</label><input name="Phone" value="@u.Phone" /></div>
+              <div class="col-md-6 field"><label>@L["Doğum Tarihi"]</label><input type="date" name="BirthDate" value="@(u.BirthDate?.ToString("yyyy-MM-dd"))" /></div>
+              <div class="col-md-6 field"><label>@L["Şehir"]</label><input name="City" value="@u.City" /></div>
+              <div class="col-md-6 field"><label>@L["Ülke"]</label><input name="Country" value="@u.Country" /></div>
             </div>
-            <button class="btn-teal mt-4" type="submit" style="padding:.7rem 1.5rem">Bilgileri Güncelle</button>
+            <button class="btn-teal mt-4" type="submit" style="padding:.7rem 1.5rem">@L["Bilgileri Güncelle"]</button>
           </form>
         </div>
       </div>
 
       <!-- TRIPS -->
       <div class="pane" data-pane="trips">
-        <div class="pane-head"><h1>Turlarım</h1><p>Yaklaşan ve tamamlanan tüm seyahatlerin.</p></div>
+        <div class="pane-head"><h1>@L["Turlarım"]</h1><p>@L["Yaklaşan ve tamamlanan tüm seyahatlerin."]</p></div>
         @if (!Model.Reservations.Any())
         {
-          <div class="card-soft"><div class="empty"><div class="ico">🧳</div><h3>Henüz rezervasyonun yok.</h3><p>Yeni rotalar keşfetmeye ne dersin?</p><a asp-controller="Tours" asp-action="Index" class="btn-teal" style="padding:.6rem 1.4rem">Turları Keşfet</a></div></div>
+          <div class="card-soft"><div class="empty"><div class="ico">🧳</div><h3>@L["Henüz rezervasyonun yok."]</h3><p>@L["Yeni rotalar keşfetmeye ne dersin?"]</p><a asp-controller="Tours" asp-action="Index" class="btn-teal" style="padding:.6rem 1.4rem">@L["Turları Keşfet"]</a></div></div>
         }
         else
         {
@@ -104,12 +104,12 @@
               <div class="trip-info">
                 <div class="country">@r.Country</div>
                 <h4>@r.TourTitle</h4>
-                <div class="meta"><span>📅 @r.StartDate.ToString("dd MMM") - @r.EndDate.ToString("dd MMM yyyy")</span><span>👥 @r.TotalGuests kişi</span><span>💳 @r.TotalPrice.ToString("N0") TL</span></div>
-                <div class="resno">Rezervasyon: @r.ReservationNo</div>
+                <div class="meta"><span>📅 @r.StartDate.ToString("dd MMM") - @r.EndDate.ToString("dd MMM yyyy")</span><span>👥 @r.TotalGuests @L["kişi"]</span><span>💳 @r.TotalPrice.ToString("N0") TL</span></div>
+                <div class="resno">@L["Rezervasyon"]: @r.ReservationNo</div>
               </div>
               <div class="trip-right">
-                <span class="badge-soft @StatusBadge(r.Status)">@StatusText(r.Status)</span>
-                <a asp-controller="Tours" asp-action="Detail" asp-route-id="@r.TourId" class="mini-btn">Tur Detayı</a>
+                <span class="badge-soft @StatusBadge(r.Status)">@L[StatusText(r.Status)]</span>
+                <a asp-controller="Tours" asp-action="Detail" asp-route-id="@r.TourId" class="mini-btn">@L["Tur Detayı"]</a>
               </div>
             </div>
           }
@@ -118,10 +118,10 @@
 
       <!-- FAVORITES -->
       <div class="pane" data-pane="favorites">
-        <div class="pane-head"><h1>Favorilerim</h1><p>Daha sonra incelemek için kaydettiğin turlar.</p></div>
+        <div class="pane-head"><h1>@L["Favorilerim"]</h1><p>@L["Daha sonra incelemek için kaydettiğin turlar."]</p></div>
         @if (!Model.Favorites.Any())
         {
-          <div class="card-soft"><div class="empty"><div class="ico">♥</div><h3>Henüz favori turun yok.</h3><p>Yeni rotalar keşfetmeye ne dersin?</p><a asp-controller="Tours" asp-action="Index" class="btn-teal" style="padding:.6rem 1.4rem">Turları Keşfet</a></div></div>
+          <div class="card-soft"><div class="empty"><div class="ico">♥</div><h3>@L["Henüz favori turun yok."]</h3><p>@L["Yeni rotalar keşfetmeye ne dersin?"]</p><a asp-controller="Tours" asp-action="Index" class="btn-teal" style="padding:.6rem 1.4rem">@L["Turları Keşfet"]</a></div></div>
         }
         else
         {
@@ -136,10 +136,10 @@
 
       <!-- REVIEWS -->
       <div class="pane" data-pane="reviews">
-        <div class="pane-head"><h1>Yorumlarım</h1><p>Turlar hakkında paylaştığın değerlendirmeler.</p></div>
+        <div class="pane-head"><h1>@L["Yorumlarım"]</h1><p>@L["Turlar hakkında paylaştığın değerlendirmeler."]</p></div>
         @if (!Model.Comments.Any())
         {
-          <div class="card-soft"><div class="empty"><div class="ico">💬</div><h3>Henüz yorumun yok.</h3><p>Tamamladığın turlar hakkında deneyimini paylaşabilirsin.</p></div></div>
+          <div class="card-soft"><div class="empty"><div class="ico">💬</div><h3>@L["Henüz yorumun yok."]</h3><p>@L["Tamamladığın turlar hakkında deneyimini paylaşabilirsin."]</p></div></div>
         }
         else
         {
@@ -154,7 +154,7 @@
               <form asp-controller="Comment" asp-action="Delete" method="post" class="m-0">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="id" value="@c.Id" />
-                <button type="submit" class="mini-btn">Sil</button>
+                <button type="submit" class="mini-btn">@L["Sil"]</button>
               </form>
             </div>
           }
@@ -163,10 +163,10 @@
 
       <!-- QUESTIONS -->
       <div class="pane" data-pane="questions">
-        <div class="pane-head"><h1>Sorularım</h1><p>Tur detay sayfalarında sorduğun sorular ve yanıtları.</p></div>
+        <div class="pane-head"><h1>@L["Sorularım"]</h1><p>@L["Tur detay sayfalarında sorduğun sorular ve yanıtları."]</p></div>
         @if (!Model.Questions.Any())
         {
-          <div class="card-soft"><div class="empty"><div class="ico">❓</div><h3>Henüz sorun yok.</h3><p>Tur detay sayfalarından soru sorabilirsin.</p></div></div>
+          <div class="card-soft"><div class="empty"><div class="ico">❓</div><h3>@L["Henüz sorun yok."]</h3><p>@L["Tur detay sayfalarından soru sorabilirsin."]</p></div></div>
         }
         else
         {
@@ -179,7 +179,7 @@
                   <div class="q-txt">@q.QuestionText</div>
                   <div class="q-date">@q.CreatedDate.ToString("dd MMMM yyyy")</div>
                 </div>
-                <span class="badge-soft @(q.IsAnswered ? "badge-ok" : "badge-wait")">@(q.IsAnswered ? "Cevaplandı" : "Cevap Bekliyor")</span>
+                <span class="badge-soft @(q.IsAnswered ? "badge-ok" : "badge-wait")">@(q.IsAnswered ? L["Cevaplandı"] : L["Cevap Bekliyor"])</span>
               </div>
               @if (q.IsAnswered)
               {
@@ -187,7 +187,7 @@
               }
               else
               {
-                <div class="q-wait-note">Ekibimiz sorunu en kısa sürede yanıtlayacak.</div>
+                <div class="q-wait-note">@L["Ekibimiz sorunu en kısa sürede yanıtlayacak."]</div>
               }
             </div>
           }

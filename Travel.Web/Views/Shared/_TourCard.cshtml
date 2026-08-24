@@ -1,6 +1,6 @@
 @model TourCardDto
 @{
-    var durLabel = $"{Model.DurationDays} Gün / {Model.DurationNights} Gece";
+    var durLabel = $"{Model.DurationDays} {L["Gün"]} / {Model.DurationNights} {L["Gece"]}";
 }
 <div class="col-md-6 col-lg-4">
   <article class="tour-card">
@@ -14,7 +14,7 @@
         @Html.AntiForgeryToken()
         <input type="hidden" name="tourId" value="@Model.Id" />
         <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
-        <button type="submit" class="fav @(Model.IsFavorite ? "on" : "")" aria-label="Favori">
+        <button type="submit" class="fav @(Model.IsFavorite ? "on" : "")" aria-label="@L["Favori"]">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
         </button>
       </form>
@@ -33,8 +33,8 @@
         <span class="rating"><span class="star">★</span> @Model.AverageRating.ToString("0.0") <span style="color:var(--muted);font-weight:400">(@Model.ReviewsCount)</span></span>
       </div>
       <div class="tour-foot">
-        <div class="price"><small>Kişi başı</small><b>@Model.Price.ToString("N0") <span>TL</span></b></div>
-        <a asp-controller="Tours" asp-action="Detail" asp-route-id="@Model.Id" class="btn-incele">Turu İncele</a>
+        <div class="price"><small>@L["Kişi başı"]</small><b>@Model.Price.ToString("N0") <span>TL</span></b></div>
+        <a asp-controller="Tours" asp-action="Detail" asp-route-id="@Model.Id" class="btn-incele">@L["Turu İncele"]</a>
       </div>
     </div>
   </article>

@@ -10,7 +10,7 @@
 
 <div class="container">
   <div class="crumb">
-    <a asp-controller="Home" asp-action="Index">Ana Sayfa</a> / <a asp-controller="Tours" asp-action="Index">Turlar</a> / <span class="cur">@t.Title</span>
+    <a asp-controller="Home" asp-action="Index">@L["Ana Sayfa"]</a> / <a asp-controller="Tours" asp-action="Index">@L["Turlar"]</a> / <span class="cur">@t.Title</span>
   </div>
 
   <div class="detail-head">
@@ -20,9 +20,9 @@
         <h1>@t.Title</h1>
         <div class="head-meta">
           <span class="rating"><span class="star">★</span> @t.AverageRating.ToString("0.0")</span>
-          <span>@t.ReviewsCount değerlendirme</span>
+          <span>@t.ReviewsCount @L["değerlendirme"]</span>
           <span class="dot-sep"></span>
-          <span>@t.DurationDays Gün / @t.DurationNights Gece</span>
+          <span>@t.DurationDays @L["Gün"] / @t.DurationNights @L["Gece"]</span>
           @if (!string.IsNullOrEmpty(t.Route))
           {
             <span class="dot-sep"></span>
@@ -37,7 +37,7 @@
           <input type="hidden" name="returnUrl" value="@(Context.Request.Path)" />
           <button type="submit" class="icon-btn @(Model.IsFavorite ? "on" : "")">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-            @(Model.IsFavorite ? "Kaydedildi" : "Kaydet")
+            @(Model.IsFavorite ? L["Kaydedildi"] : L["Kaydet"])
           </button>
         </form>
       </div>
@@ -65,14 +65,14 @@
   <div class="row g-4">
     <div class="col-lg-8">
       <div class="content-block">
-        <h2>Tur Hakkında</h2>
+        <h2>@L["Tur Hakkında"]</h2>
         <p>@t.Description</p>
       </div>
 
       @if (t.Highlights.Any())
       {
         <div class="content-block">
-          <h2>Turun Öne Çıkanları</h2>
+          <h2>@L["Turun Öne Çıkanları"]</h2>
           <ul class="hl-list">
             @foreach (var h in t.Highlights)
             {
@@ -85,13 +85,13 @@
       @if (t.Itinerary.Any())
       {
         <div class="content-block">
-          <h2>Gün Gün Tur Programı</h2>
+          <h2>@L["Gün Gün Tur Programı"]</h2>
           <div id="itinerary">
             @foreach (var d in t.Itinerary.OrderBy(x => x.DayNumber))
             {
               <div class="itin-item">
                 <div class="itin-head" onclick="this.parentElement.querySelector('.itin-body').classList.toggle('d-none')">
-                  <span class="day-tag">@d.DayNumber. GÜN</span>
+                  <span class="day-tag">@d.DayNumber. @L["GÜN"]</span>
                   <span class="itin-title">@d.Title</span>
                 </div>
                 <div class="itin-body">
@@ -113,7 +113,7 @@
       <div class="content-block">
         <div class="row g-4">
           <div class="col-md-6">
-            <h2>Fiyata Dahil Olanlar</h2>
+            <h2>@L["Fiyata Dahil Olanlar"]</h2>
             <ul class="inc-list">
               @foreach (var i in t.Includes)
               {
@@ -122,7 +122,7 @@
             </ul>
           </div>
           <div class="col-md-6">
-            <h2>Fiyata Dahil Olmayanlar</h2>
+            <h2>@L["Fiyata Dahil Olmayanlar"]</h2>
             <ul class="inc-list">
               @foreach (var e in t.Excludes)
               {
@@ -134,30 +134,30 @@
       </div>
 
       <div class="content-block">
-        <h2>Tur Bilgileri</h2>
+        <h2>@L["Tur Bilgileri"]</h2>
         <div class="info-grid">
-          <div class="info-cell"><div class="k">Tur Süresi</div><div class="v">@t.DurationDays Gün / @t.DurationNights Gece</div></div>
-          <div class="info-cell"><div class="k">Başlangıç Şehri</div><div class="v">@(string.IsNullOrEmpty(t.StartCity) ? "-" : t.StartCity)</div></div>
-          <div class="info-cell"><div class="k">Ulaşım</div><div class="v">@(string.IsNullOrEmpty(t.Transport) ? "-" : t.Transport)</div></div>
-          <div class="info-cell"><div class="k">Konaklama</div><div class="v">@(string.IsNullOrEmpty(t.Accommodation) ? "-" : t.Accommodation)</div></div>
-          <div class="info-cell"><div class="k">Rehber Dili</div><div class="v">@(string.IsNullOrEmpty(t.GuideLanguage) ? "-" : t.GuideLanguage)</div></div>
-          <div class="info-cell"><div class="k">Grup Büyüklüğü</div><div class="v">@(string.IsNullOrEmpty(t.GroupSize) ? "-" : t.GroupSize)</div></div>
-          <div class="info-cell"><div class="k">Vize</div><div class="v">@(string.IsNullOrEmpty(t.Visa) ? "-" : t.Visa)</div></div>
+          <div class="info-cell"><div class="k">@L["Tur Süresi"]</div><div class="v">@t.DurationDays @L["Gün"] / @t.DurationNights @L["Gece"]</div></div>
+          <div class="info-cell"><div class="k">@L["Başlangıç Şehri"]</div><div class="v">@(string.IsNullOrEmpty(t.StartCity) ? "-" : t.StartCity)</div></div>
+          <div class="info-cell"><div class="k">@L["Ulaşım"]</div><div class="v">@(string.IsNullOrEmpty(t.Transport) ? "-" : t.Transport)</div></div>
+          <div class="info-cell"><div class="k">@L["Konaklama"]</div><div class="v">@(string.IsNullOrEmpty(t.Accommodation) ? "-" : t.Accommodation)</div></div>
+          <div class="info-cell"><div class="k">@L["Rehber Dili"]</div><div class="v">@(string.IsNullOrEmpty(t.GuideLanguage) ? "-" : t.GuideLanguage)</div></div>
+          <div class="info-cell"><div class="k">@L["Grup Büyüklüğü"]</div><div class="v">@(string.IsNullOrEmpty(t.GroupSize) ? "-" : t.GroupSize)</div></div>
+          <div class="info-cell"><div class="k">@L["Vize"]</div><div class="v">@(string.IsNullOrEmpty(t.Visa) ? "-" : t.Visa)</div></div>
         </div>
       </div>
 
       <div class="content-block">
-        <h2>Misafir Yorumları</h2>
+        <h2>@L["Misafir Yorumları"]</h2>
         <div class="rev-summary mb-3">
           <div class="rev-score">
             <div class="num">@Model.Rating.Average.ToString("0.0")</div>
             <div class="stars">★★★★★</div>
-            <div class="cnt">@Model.Rating.Total değerlendirme</div>
+            <div class="cnt">@Model.Rating.Total @L["değerlendirme"]</div>
           </div>
           <div class="rev-bars">
             @for (int s = 5; s >= 1; s--)
             {
-              <div class="bar-row"><span class="lab">@s yıldız</span><div class="bar-track"><div class="bar-fill" style="width:@(Model.Rating.PercentFor(s))%"></div></div><span class="pct">%@Model.Rating.PercentFor(s)</span></div>
+              <div class="bar-row"><span class="lab">@s @L["yıldız"]</span><div class="bar-track"><div class="bar-fill" style="width:@(Model.Rating.PercentFor(s))%"></div></div><span class="pct">%@Model.Rating.PercentFor(s)</span></div>
             }
           </div>
         </div>
@@ -176,13 +176,13 @@
         }
 
         <div class="write-box">
-          <b>Bu Tura Katıldın mı?</b>
+          <b>@L["Bu Tura Katıldın mı?"]</b>
           @if (isAuth)
           {
             <form asp-controller="Comment" asp-action="Create" method="post" class="mt-2">
               @Html.AntiForgeryToken()
               <input type="hidden" name="TourId" value="@t.Id" />
-              <div class="book-label" style="margin-top:.5rem">Puanın</div>
+              <div class="book-label" style="margin-top:.5rem">@L["Puanın"]</div>
               <div id="starPicker" class="mb-2">
                 @for (int i = 1; i <= 5; i++)
                 {
@@ -190,19 +190,19 @@
                 }
               </div>
               <input type="hidden" name="Rating" id="ratingInput" value="5" />
-              <textarea name="Text" class="form-control" style="border-radius:14px;min-height:90px" placeholder="Tur deneyimini birkaç cümleyle anlat..."></textarea>
-              <button class="btn-teal mt-2" type="submit" style="padding:.6rem 1.4rem">Yorumu Gönder</button>
+              <textarea name="Text" class="form-control" style="border-radius:14px;min-height:90px" placeholder="@L["Tur deneyimini birkaç cümleyle anlat..."]"></textarea>
+              <button class="btn-teal mt-2" type="submit" style="padding:.6rem 1.4rem">@L["Yorumu Gönder"]</button>
             </form>
           }
           else
           {
-            <p class="mt-1">Yorum yapmak için <a asp-controller="Account" asp-action="Login" style="color:var(--teal-dark);font-weight:600">giriş yap</a>.</p>
+            <p class="mt-1">@L["Yorum yapmak için"] <a asp-controller="Account" asp-action="Login" style="color:var(--teal-dark);font-weight:600">@L["giriş yap"]</a>.</p>
           }
         </div>
       </div>
 
       <div class="content-block">
-        <h2>Tur Hakkında Sorular</h2>
+        <h2>@L["Tur Hakkında Sorular"]</h2>
         @foreach (var q in Model.Questions)
         {
           var ini = string.Concat(q.UserFullName.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(p => char.ToUpper(p[0])));
@@ -223,14 +223,14 @@
           <form asp-controller="Question" asp-action="Ask" method="post" class="mt-3">
             @Html.AntiForgeryToken()
             <input type="hidden" name="TourId" value="@t.Id" />
-            <div class="book-label" style="margin-top:0">Bu tur hakkında merak ettiğin bir şey mi var?</div>
-            <textarea name="QuestionText" class="form-control" style="border-radius:14px;min-height:90px;background:var(--cream)" placeholder="Sorunu yaz..."></textarea>
-            <button class="btn-teal mt-2" type="submit" style="padding:.6rem 1.4rem">Soru Gönder</button>
+            <div class="book-label" style="margin-top:0">@L["Bu tur hakkında merak ettiğin bir şey mi var?"]</div>
+            <textarea name="QuestionText" class="form-control" style="border-radius:14px;min-height:90px;background:var(--cream)" placeholder="@L["Sorunu yaz..."]"></textarea>
+            <button class="btn-teal mt-2" type="submit" style="padding:.6rem 1.4rem">@L["Soru Gönder"]</button>
           </form>
         }
         else
         {
-          <p class="mt-2">Soru sormak için <a asp-controller="Account" asp-action="Login" style="color:var(--teal-dark);font-weight:600">giriş yap</a>.</p>
+          <p class="mt-2">@L["Soru sormak için"] <a asp-controller="Account" asp-action="Login" style="color:var(--teal-dark);font-weight:600">@L["giriş yap"]</a>.</p>
         }
       </div>
     </div>
@@ -239,23 +239,23 @@
       <div class="book-sticky">
         <div class="book-card">
           <div class="price-top">
-            <small>Kişi başı</small>
+            <small>@L["Kişi başı"]</small>
             <div class="big">@t.Price.ToString("N0") <span>TL</span></div>
-            <div class="price-note text-muted" style="font-size:.78rem">Vergiler ve belirtilen hizmetler dahildir.</div>
+            <div class="price-note text-muted" style="font-size:.78rem">@L["Vergiler ve belirtilen hizmetler dahildir."]</div>
           </div>
 
           @if (firstDate == null)
           {
-            <p class="mt-3 text-muted">Bu tur için uygun tarih bulunmuyor.</p>
+            <p class="mt-3 text-muted">@L["Bu tur için uygun tarih bulunmuyor."]</p>
           }
           else if (!isAuth)
           {
-            <div class="book-label">Tur Tarihi</div>
+            <div class="book-label">@L["Tur Tarihi"]</div>
             @foreach (var d in upcoming)
             {
-              <div class="date-opt"><span class="d">@d.StartDate.ToString("dd MMM") - @d.EndDate.ToString("dd MMM yyyy")</span><span class="left">@d.RemainingQuota kontenjan</span></div>
+              <div class="date-opt"><span class="d">@d.StartDate.ToString("dd MMM") - @d.EndDate.ToString("dd MMM yyyy")</span><span class="left">@d.RemainingQuota @L["kontenjan"]</span></div>
             }
-            <a asp-controller="Account" asp-action="Login" class="btn-teal d-block text-center text-white" style="margin-top:1rem">Rezervasyon için giriş yap</a>
+            <a asp-controller="Account" asp-action="Login" class="btn-teal d-block text-center text-white" style="margin-top:1rem">@L["Rezervasyon için giriş yap"]</a>
           }
           else
           {
@@ -266,7 +266,7 @@
               <input type="hidden" name="Email" value="@User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value" />
               <input type="hidden" name="Phone" value="-" />
 
-              <div class="book-label">Tur Tarihi</div>
+              <div class="book-label">@L["Tur Tarihi"]</div>
               <div id="dateOptions">
                 @{ var first = true; }
                 @foreach (var d in upcoming)
@@ -274,15 +274,15 @@
                   <label class="date-opt @(first ? "sel" : "")" data-price="@t.Price">
                     <span class="d">@d.StartDate.ToString("dd MMM") - @d.EndDate.ToString("dd MMM yyyy")</span>
                     <input type="radio" name="TourDateId" value="@d.Id" @(first ? "checked" : "") style="display:none" />
-                    <span class="left">@d.RemainingQuota kontenjan</span>
+                    <span class="left">@d.RemainingQuota @L["kontenjan"]</span>
                   </label>
                   first = false;
                 }
               </div>
 
-              <div class="book-label">Kişi Sayısı</div>
+              <div class="book-label">@L["Kişi Sayısı"]</div>
               <div class="counter-row">
-                <div class="cl"><b>Yetişkin</b><span>12 yaş ve üzeri</span></div>
+                <div class="cl"><b>@L["Yetişkin"]</b><span>@L["12 yaş ve üzeri"]</span></div>
                 <div class="counter">
                   <button type="button" onclick="chg('adult',-1)">−</button>
                   <span class="val" id="adultVal">1</span>
@@ -291,7 +291,7 @@
               </div>
               <input type="hidden" name="AdultCount" id="adultInput" value="1" />
               <div class="counter-row">
-                <div class="cl"><b>Çocuk</b><span>2 - 11 yaş</span></div>
+                <div class="cl"><b>@L["Çocuk"]</b><span>@L["2 - 11 yaş"]</span></div>
                 <div class="counter">
                   <button type="button" onclick="chg('child',-1)">−</button>
                   <span class="val" id="childVal">0</span>
@@ -301,12 +301,12 @@
               <input type="hidden" name="ChildCount" id="childInput" value="0" />
 
               <div class="summary">
-                <div class="row-line"><span id="adultLine">1 Yetişkin</span><b id="adultSum"></b></div>
+                <div class="row-line"><span id="adultLine">1 @L["Yetişkin"]</span><b id="adultSum"></b></div>
                 <div class="row-line" id="childRow" style="display:none"><span id="childLine"></span><b id="childSum"></b></div>
-                <div class="total"><span>Toplam</span><b id="grandTotal"></b></div>
+                <div class="total"><span>@L["Toplam"]</span><b id="grandTotal"></b></div>
               </div>
 
-              <button class="btn-teal" type="submit">Rezervasyon Yap</button>
+              <button class="btn-teal" type="submit">@L["Rezervasyon Yap"]</button>
             </form>
           }
         </div>
@@ -317,7 +317,7 @@
   @if (Model.Similar.Any())
   {
     <div class="mt-4">
-      <h2 style="font-family:'Sora';font-weight:700;font-size:1.6rem;color:var(--navy);margin-bottom:1.4rem">Bunları da Beğenebilirsin</h2>
+      <h2 style="font-family:'Sora';font-weight:700;font-size:1.6rem;color:var(--navy);margin-bottom:1.4rem">@L["Bunları da Beğenebilirsin"]</h2>
       <div class="row g-4">
         @foreach (var s in Model.Similar)
         {
@@ -344,6 +344,7 @@
   document.querySelectorAll('.star-pick').forEach(x=> x.classList.add('on'));
 
   // booking
+  const L_ADULT = '@L["Yetişkin"]', L_CHILD = '@L["Çocuk"]';
   const UNIT = @t.Price.ToString(System.Globalization.CultureInfo.InvariantCulture);
   let adult = 1, child = 0;
   const childPrice = ()=> Math.round(UNIT*0.6);
@@ -359,10 +360,10 @@
     document.getElementById('adultInput').value=adult;
     document.getElementById('childInput').value=child;
     const aSum=adult*UNIT, cSum=child*childPrice();
-    document.getElementById('adultLine').textContent=adult+' Yetişkin';
+    document.getElementById('adultLine').textContent=adult+' '+L_ADULT;
     document.getElementById('adultSum').textContent=fmt(aSum);
     const cr=document.getElementById('childRow');
-    if(child>0){ cr.style.display='flex'; document.getElementById('childLine').textContent=child+' Çocuk'; document.getElementById('childSum').textContent=fmt(cSum);} else cr.style.display='none';
+    if(child>0){ cr.style.display='flex'; document.getElementById('childLine').textContent=child+' '+L_CHILD; document.getElementById('childSum').textContent=fmt(cSum);} else cr.style.display='none';
     document.getElementById('grandTotal').textContent=fmt(aSum+cSum);
   }
   document.querySelectorAll('.date-opt').forEach(opt=>{

@@ -35,11 +35,11 @@
     </button>
     <div class="collapse navbar-collapse" id="nav">
       <ul class="navbar-nav mx-auto">
-        <li class="nav-item"><a class="nav-link @(active=="home"?"active":"")" asp-controller="Home" asp-action="Index">Ana Sayfa</a></li>
-        <li class="nav-item"><a class="nav-link @(active=="tours"?"active":"")" asp-controller="Tours" asp-action="Index">Turlar</a></li>
-        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index" asp-fragment="destinasyonlar">Destinasyonlar</a></li>
-        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index" asp-fragment="yorumlar">Yorumlar</a></li>
-        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index" asp-fragment="hakkimizda">Hakkımızda</a></li>
+        <li class="nav-item"><a class="nav-link @(active=="home"?"active":"")" asp-controller="Home" asp-action="Index">@L["Ana Sayfa"]</a></li>
+        <li class="nav-item"><a class="nav-link @(active=="tours"?"active":"")" asp-controller="Tours" asp-action="Index">@L["Turlar"]</a></li>
+        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index" asp-fragment="destinasyonlar">@L["Destinasyonlar"]</a></li>
+        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index" asp-fragment="yorumlar">@L["Yorumlar"]</a></li>
+        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index" asp-fragment="hakkimizda">@L["Hakkımızda"]</a></li>
       </ul>
       <div class="d-flex align-items-center gap-2">
         <span class="lang-switch">
@@ -52,12 +52,12 @@
         }
         @if (isAuth)
         {
-          <a asp-controller="Profile" asp-action="Index" class="profile-pill @(active=="profile"?"active":"")"><span>Profilim</span><span class="avatar">@initials</span></a>
+          <a asp-controller="Profile" asp-action="Index" class="profile-pill @(active=="profile"?"active":"")"><span>@L["Profilim"]</span><span class="avatar">@initials</span></a>
         }
         else
         {
-          <a asp-controller="Account" asp-action="Login" class="btn-outline">Giriş</a>
-          <a asp-controller="Account" asp-action="Register" class="btn-teal" style="padding:.55rem 1.15rem">Kayıt Ol</a>
+          <a asp-controller="Account" asp-action="Login" class="btn-outline">@L["Giriş"]</a>
+          <a asp-controller="Account" asp-action="Register" class="btn-teal" style="padding:.55rem 1.15rem">@L["Kayıt Ol"]</a>
         }
       </div>
     </div>
@@ -80,32 +80,32 @@
     <div class="row g-4">
       <div class="col-lg-4">
         <a class="brand mb-3" asp-controller="Home" asp-action="Index"><span class="dot"></span>Travelio</a>
-        <p style="max-width:34ch">Dünyanın dört bir yanına, özenle tasarlanmış turlarla unutulmaz seyahatler.</p>
+        <p style="max-width:34ch">@L["Dünyanın dört bir yanına, özenle tasarlanmış turlarla unutulmaz seyahatler."]</p>
       </div>
       <div class="col-6 col-lg-2">
-        <h6>Keşfet</h6>
-        <a asp-controller="Tours" asp-action="Index">Turlar</a>
-        <a asp-controller="Home" asp-action="Index" asp-fragment="destinasyonlar">Destinasyonlar</a>
-        <a asp-controller="Home" asp-action="Index" asp-fragment="yorumlar">Yorumlar</a>
+        <h6>@L["Keşfet"]</h6>
+        <a asp-controller="Tours" asp-action="Index">@L["Turlar"]</a>
+        <a asp-controller="Home" asp-action="Index" asp-fragment="destinasyonlar">@L["Destinasyonlar"]</a>
+        <a asp-controller="Home" asp-action="Index" asp-fragment="yorumlar">@L["Yorumlar"]</a>
       </div>
       <div class="col-6 col-lg-2">
-        <h6>Kurumsal</h6>
-        <a asp-controller="Home" asp-action="Index" asp-fragment="hakkimizda">Hakkımızda</a>
-        <a href="#">Blog</a>
-        <a href="#">İletişim</a>
+        <h6>@L["Kurumsal"]</h6>
+        <a asp-controller="Home" asp-action="Index" asp-fragment="hakkimizda">@L["Hakkımızda"]</a>
+        <a href="#">@L["Blog"]</a>
+        <a href="#">@L["İletişim"]</a>
       </div>
       <div class="col-lg-4">
-        <h6>Bültene Katıl</h6>
-        <p style="max-width:36ch">Yeni rotalardan ve erken rezervasyon fırsatlarından ilk sen haberdar ol.</p>
+        <h6>@L["Bültene Katıl"]</h6>
+        <p style="max-width:36ch">@L["Yeni rotalardan ve erken rezervasyon fırsatlarından ilk sen haberdar ol."]</p>
         <div class="d-flex gap-2 mt-2" style="max-width:360px">
-          <input class="form-control" style="border-radius:999px" placeholder="E-posta adresin" />
-          <button class="btn-teal" style="white-space:nowrap">Katıl</button>
+          <input class="form-control" style="border-radius:999px" placeholder="@L["E-posta adresin"]" />
+          <button class="btn-teal" style="white-space:nowrap">@L["Katıl"]</button>
         </div>
       </div>
     </div>
     <div class="foot-bottom d-flex flex-wrap justify-content-between gap-2">
-      <span>© 2026 Travelio. Tüm hakları saklıdır.</span>
-      <span>Gizlilik · Kullanım Koşulları · Çerezler</span>
+      <span>@L["© 2026 Travelio. Tüm hakları saklıdır."]</span>
+      <span>@L["Gizlilik · Kullanım Koşulları · Çerezler"]</span>
     </div>
   </div>
 </footer>
