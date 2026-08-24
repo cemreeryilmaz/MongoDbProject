@@ -195,8 +195,6 @@ MongoDbProject/
 
 ## 🎥 Ekran Görüntüleri
 
-> Aşağıdaki görselleri repoya `screenshots/` klasörü açıp eklediğinizde otomatik görünür.
-
 ### 1. Ana Sayfa
 ![Ana Sayfa](screenshots/1.png)
 
