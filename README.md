@@ -1,103 +1,164 @@
-# ✈️ Travelio - Tur Rezervasyon Platformu
+# Travelio
 
-Modern bir **ASP.NET Core 8.0 MVC** uygulaması ile inşa edilmiş, tam işlevli bir **tur rezervasyon ve yönetim platformu**. **MongoDB** (NoSQL) veritabanı, AutoMapper, FluentValidation, Chart.js, ClosedXML ve QuestPDF entegrasyonları ile geliştirilmiştir. Türkçe / İngilizce çok dilli destek içerir.
+**Tur rezervasyonu ve turizm operasyon yönetimi platformu**
+
+[Türkçe](README.md) · [English](README.en.md)
+
+`C#` · `.NET 8` · `ASP.NET Core MVC` · `MongoDB` · `AutoMapper` · `FluentValidation` · `ClosedXML` · `QuestPDF` · `Chart.js`
+
+Travelio, tur yönetimi, tarih bazlı rezervasyon, müşteri etkileşimi ve yönetim raporlarını tek bir MVC uygulamasında bir araya getirir. MongoDB doküman modelleme, aggregation ve Türkçe/İngilizce yerelleştirme üzerine odaklanır.
+
+| 8 MongoDB koleksiyonu | 2 dil | 2 rapor formatı | 7 ekran görüntüsü |
+| :---: | :---: | :---: | :---: |
+
+![Ana sayfa](screenshots/1.png)
+
+## İçindekiler
+
+[Temel özellikler](#features) · [Teknolojiler](#stack) · [Mimari](#architecture) · [Veritabanı modeli](#database) · [MongoDB sorguları](#mongodb) · [Ekran görüntüleri](#screenshots) · [Kurulum](#setup) · [Uç noktalar](#endpoints) · [Proje yapısı](#structure) · [Kod örnekleri](#examples) · [Teknik kazanımlar](#takeaways) · [Geliştirme notları](#notes)
+
+<a id="features"></a>
+
+## Temel özellikler
+
+- **Tur yönetimi:** Çok tarihli turlar, tarih bazlı kontenjan, gün gün program, galeri ve öne çıkan özellikler.
+- **Rezervasyon:** Tarih seçimi, yetişkin/çocuk sayısı, otomatik fiyat hesaplama ve Bekliyor / Onaylandı / İptal durumları.
+- **Yorum ve puanlama:** 1–5 yıldız ve ortalama puan hesaplama.
+- **Favoriler:** Tur ekleme ve çıkarma.
+- **Soru-cevap:** Tur detayından soru sorma ve yönetici yanıtı.
+- **Profil:** Rezervasyonlar, favoriler, yorumlar ve sorular.
+- **Çok dilli içerik:** ASP.NET Core Localization ve gömülü LocalizedText ile TR/EN.
+- **Yönetim paneli:** KPI kartları, Chart.js, en çok rezervasyon ve en yüksek gelir raporları.
+- **Katılımcı raporu:** Tur ve tarihe göre Excel ve PDF çıktıları.
+- **Arama ve filtreleme:** Destinasyon, kategori, fiyat aralığı ve puana göre filtreler.
+- **Kimlik doğrulama:** Cookie tabanlı authentication ve Admin / müşteri rol ayrımı.
 
 ---
 
-## 📋 Proje Özellikleri
+<a id="stack"></a>
 
-### 🎯 Ana Özellikler
-
-- **🧳 Tur Yönetimi** - Çok tarihli turlar, tarih bazlı kontenjan, gün gün program (itinerary), galeri ve öne çıkan özellikler
-- **📅 Rezervasyon Sistemi** - Tarih seçimi, yetişkin/çocuk sayısı, otomatik toplam fiyat ve durum yönetimi (Bekliyor / Onaylandı / İptal)
-- **⭐ Yorum & Puanlama** - 1-5 yıldız değerlendirme, ortalama puan hesaplama
-- **❤️ Favoriler** - Turları favorilere ekleme/çıkarma
-- **❓ Soru-Cevap** - Kullanıcılar tur detayından soru sorar, admin yanıtlar
-- **👤 Profil Alanı** - Kullanıcının rezervasyonları, favorileri, yorumları ve soruları
-- **🌐 Çok Dilli İçerik** - Türkçe & İngilizce (ASP.NET Core Localization + gömülü `LocalizedText`)
-- **📊 Admin Dashboard** - KPI kartları, Chart.js grafikleri, MongoDB Aggregation ile en çok rezervasyon / en yüksek gelir raporları
-- **📈 Katılımcı Raporu** - Tur ve tarihe göre Excel (ClosedXML) ve PDF (QuestPDF) çıktısı
-- **🔎 Arama & Filtreleme** - Destinasyon, kategori, fiyat aralığı ve puana göre filtreleme
-- **🔐 Kimlik Doğrulama** - Cookie tabanlı authentication, rol bazlı yetkilendirme (Admin / User)
-
-### 🔧 Teknoloji Stack
+## Teknolojiler
 
 | Teknoloji | Versiyon | Açıklama |
-|-----------|----------|----------|
-| **.NET** | 8.0 | Microsoft .NET framework |
-| **ASP.NET Core MVC** | 8.0 | Web uygulama çatısı |
-| **MongoDB.Driver** | 3.10.0 | NoSQL veritabanı sürücüsü |
-| **AutoMapper** | 12.0.1 | Nesne eşleme (object mapping) |
-| **FluentValidation** | 11.3.1 | Model doğrulama kuralları |
-| **ClosedXML** | 0.104.2 | Excel (.xlsx) rapor üretimi |
-| **QuestPDF** | 2024.12.3 | PDF rapor üretimi |
-| **Chart.js** | 4 | Dashboard grafikleri |
-| **Bootstrap** | 5.3 | Responsive UI framework |
+| --- | --- | --- |
+| .NET | 8.0 | Uygulama çalışma ortamı |
+| ASP.NET Core MVC | 8.0 | Web uygulama çatısı |
+| MongoDB.Driver | 3.10.0 | NoSQL veritabanı sürücüsü |
+| AutoMapper | 12.0.1 | Nesne eşleme |
+| FluentValidation | 11.3.1 | Model doğrulama |
+| ClosedXML | 0.104.2 | Excel (.xlsx) raporları |
+| QuestPDF | 2024.12.3 | PDF raporları |
+| Chart.js | 4 | Dashboard grafikleri |
+| Bootstrap | 5.3 | Responsive arayüz |
 
 ---
 
-## 🗄️ Veritabanı Şeması
+<a id="architecture"></a>
 
-Bu proje **MongoDB** kullanır; ilişkiler yerine gömülü (embedded) dokümanlardan yararlanır. Uygulama ilk açıldığında örnek veriler otomatik olarak seed edilir (migration gerekmez).
+## Mimari
 
-```
-📊 Veritabanı: TravelDB (MongoDB)
+Katmanlar tek `Travel.Web` projesinde düzenlenmiştir. Controller ve Admin Areas, arayüzlerle tanımlanmış domain servislerini kullanır. MongoDbContext, MongoClient ve koleksiyon erişimini merkezileştirir.
 
-├── Tours
-│   ├── Tur bilgileri (çok dilli başlık/açıklama)
-│   ├── Dates[]      → tarih + kontenjan (embedded)
-│   ├── Itinerary[]  → gün gün program (embedded)
-│   ├── Gallery[], Highlights[], Includes[], Excludes[]
-│   └── → Ref: Category, Destination
-│
-├── Destinations
-│   └── Şehir / ülke ve görsel
-│
-├── Categories
-│   └── Tur kategorileri (çok dilli)
-│
-├── Reservations
-│   ├── Rezervasyon bilgileri, katılımcı sayısı, toplam ücret
-│   ├── Durum (Bekliyor, Onaylandı, İptal)
-│   └── → Ref: Tour, User
-│
-├── Users
-│   ├── Kullanıcı bilgileri, rol (Admin / User)
-│   └── Hash'lenmiş şifre (PBKDF2 + SHA256)
-│
-├── Comments
-│   └── Yorum + puan (1-5) → Ref: Tour, User
-│
-├── Questions
-│   ├── Soru ve admin yanıtı
-│   └── → Ref: Tour, User
-│
-└── Favorites
-    └── Kullanıcının favori turları → Ref: Tour, User
+```mermaid
+flowchart TD
+    A[Public MVC / Admin Areas] --> B[Domain Services]
+    B --> C[MongoDbContext]
+    C --> D[(MongoDB - TravelDB)]
+    B --> E[Excel / PDF Reports]
+    F[DI / Validation / Localization / Cookie Auth] -.-> A
+    F -.-> B
 ```
 
 ---
 
-## 🚀 Başlangıç
+<a id="database"></a>
+
+## Veritabanı modeli
+
+`TravelDB` sekiz koleksiyon içerir. Tur tarihleri ve programı gibi bilgiler gömülüdür; tur, kategori, destinasyon ve kullanıcılar arasında doküman referansları da bulunur. Migration gerekmez; açılışta seed işlemi çalışır.
+
+| Koleksiyon | İçerik |
+| --- | --- |
+| `Tours` | Çok dilli başlık/açıklama, Dates[], Itinerary[], Gallery[], Highlights[], Includes[], Excludes[]; kategori ve destinasyon referansları. |
+| `Destinations` | Şehir, ülke, görsel. |
+| `Categories` | Çok dilli tur kategorileri. |
+| `Reservations` | Katılımcı sayısı, toplam fiyat, durum; Tour ve User referansları. |
+| `Users` | Kullanıcı bilgileri, roller, PBKDF2-SHA256 parola özeti. |
+| `Comments` | Yorum, 1–5 puan; Tour ve User referansları. |
+| `Questions` | Soru ve yönetici yanıtı; Tour ve User referansları. |
+| `Favorites` | Favori tur; Tour ve User referansları. |
+
+---
+
+<a id="mongodb"></a>
+
+## MongoDB sorguları
+
+- **`Filter Builders`:** Arama, kategori, fiyat ve puan filtreleri.
+- **`Aggregation Pipeline`:** Aylık rezervasyon sayısı, en çok rezervasyon ve en yüksek gelirli tur.
+- **`$group / $sum`:** İstatistiksel gruplama ve toplama.
+- **`Embedded Documents`:** Tarih, kontenjan, program ve galeri bilgileri.
+- **`Atomic Updates`:** Kontenjan artırma/azaltmada tek doküman üzerinde $inc.
+- **`Regex Search`:** Başlık ve ülke üzerinde büyük/küçük harf duyarsız arama.
+
+Not: Tek dokümandaki `$inc` atomiktir; mevcut kontenjan kontrolü ve rezervasyon kaydı birlikte atomik değildir.
+
+---
+
+<a id="screenshots"></a>
+
+## Ekran görüntüleri
+
+### 1. Ana Sayfa
+
+![Ana Sayfa](screenshots/1.png)
+
+### 2. Tur Listeleme ve Filtreleme
+
+![Tur Listeleme ve Filtreleme](screenshots/2.png)
+
+### 3. Tur Detayı ve Rezervasyon
+
+![Tur Detayı ve Rezervasyon](screenshots/3.png)
+
+### 4. Profil Alanı
+
+![Profil Alanı](screenshots/4.png)
+
+### 5. Admin Dashboard
+
+![Admin Dashboard](screenshots/5.png)
+
+### 6. Tur Yönetimi
+
+![Tur Yönetimi](screenshots/6.png)
+
+### 7. Rezervasyon Yönetimi ve Rapor
+
+![Rezervasyon Yönetimi ve Rapor](screenshots/7.png)
+
+---
+
+<a id="setup"></a>
+
+## Kurulum
 
 ### Gereksinimler
 
-- [.NET 8.0 SDK](https://dotnet.microsoft.com/download)
-- [MongoDB](https://www.mongodb.com/try/download/community) (yerelde `localhost:27017`) veya MongoDB Atlas
+- [.NET 8 SDK](https://dotnet.microsoft.com/download)
+- [MongoDB Community](https://www.mongodb.com/try/download/community) (`localhost:27017`) veya MongoDB Atlas
 - Visual Studio 2022 / VS Code
 
-### Kurulum Adımları
-
-#### 1. Depoyu Klonlayın
+### 1. Depoyu klonlayın
 
 ```bash
-git clone https://github.com/KULLANICI_ADIN/Travelio.git
+git clone https://github.com/cemreeryilmaz/Travelio.git
 cd Travelio
 ```
 
-#### 2. Veritabanı Bağlantısını Yapılandırın
+### 2. Veritabanı bağlantısını yapılandırın
 
-`Travel.Web/appsettings.json` dosyasındaki bağlantı dizesini kendi MongoDB örneğinize göre güncelleyin:
+`Travel.Web/appsettings.json` dosyasını kendi MongoDB örneğinize göre düzenleyin. Atlas kimlik bilgilerini GitHub’a yüklemeyin.
 
 ```json
 {
@@ -108,155 +169,127 @@ cd Travelio
 }
 ```
 
-#### 3. Bağımlılıkları Yükleyin
+### 3. Bağımlılıkları yükleyin
 
 ```bash
 dotnet restore
 ```
 
-#### 4. Uygulamayı Çalıştırın
+### 4. Uygulamayı çalıştırın
 
-Visual Studio'da **F5** tuşuna basın veya terminalde:
+Visual Studio’da F5 veya terminalde:
 
 ```bash
 dotnet run --project Travel.Web
 ```
 
-Uygulama açıldığında örnek veriler (turlar, kullanıcılar vb.) otomatik olarak eklenir. Uygulama şu adreste çalışır: `http://localhost:5080`
+Örnek veriler (turlar, kullanıcılar vb.) başlangıçta otomatik eklenir. Adres: `http://localhost:5080`.
 
-### 🔑 Demo Hesaplar
+### Demo hesapları
 
-| Rol | E-posta | Şifre |
-|-----|---------|-------|
-| **Yönetici** | `admin@travelio.com` | `Admin123` |
-| **Kullanıcı** | `eylul@travelio.com` | `User123` |
+> Yalnızca yerel, izole geliştirme ortamında kullanın. Varsayılan parolalarla internete açık kurulum yapmayın.
 
----
-
-## 📁 Proje Yapısı
-
-```
-MongoDbProject/
-└── Travel.Web/
-    ├── Context/
-    │   └── MongoDbContext.cs            # MongoDB koleksiyon erişimi
-    │
-    ├── Controllers/                     # Public (kullanıcı) tarafı
-    │   ├── HomeController.cs            # Ana sayfa + dil değiştirme
-    │   ├── ToursController.cs          # Tur listesi & detay
-    │   ├── AccountController.cs        # Kayıt / giriş / çıkış
-    │   ├── ProfileController.cs        # Profil alanı
-    │   ├── ReservationController.cs    # Rezervasyon oluşturma
-    │   ├── CommentController.cs        # Yorum ekleme/silme
-    │   ├── QuestionController.cs       # Soru sorma
-    │   └── FavoriteController.cs       # Favori ekle/çıkar
-    │
-    ├── Areas/Admin/                     # Yönetim paneli
-    │   ├── Controllers/
-    │   │   ├── DashboardController.cs   # KPI & grafikler
-    │   │   ├── TourController.cs        # Tur CRUD
-    │   │   ├── ReservationController.cs # Rezervasyon yönetimi
-    │   │   ├── QuestionController.cs    # Soru yanıtlama
-    │   │   ├── CategoryController.cs    # Kategori yönetimi
-    │   │   ├── DestinationController.cs # Destinasyon yönetimi
-    │   │   └── ReportController.cs      # Excel / PDF rapor
-    │   └── Views/
-    │
-    ├── Entities/
-    │   ├── Tour.cs, Reservation.cs, Category.cs, Destination.cs
-    │   ├── User.cs, Comment.cs, Question.cs, Favorite.cs
-    │   ├── Enums.cs                     # ReservationStatus, TourStatus, UserRole
-    │   └── Common/LocalizedText.cs      # Çok dilli metin (TR/EN)
-    │
-    ├── DTOs/                            # Veri transfer nesneleri
-    ├── Services/                        # İş katmanı (I* arayüzleri + implementasyon)
-    │   ├── TourServices/  ReservationServices/  CommentServices/
-    │   ├── QuestionServices/  FavoriteServices/  ReportServices/
-    │   ├── CategoryServices/  DestinationServices/  UserServices/
-    │   ├── SeedServices/                # Başlangıç örnek verisi
-    │   └── Localization/                # TR/EN arayüz çevirici
-    │
-    ├── Validations/                     # FluentValidation kuralları
-    ├── Helpers/
-    │   ├── ClaimsHelper.cs              # Kimlik/claim yardımcıları
-    │   ├── CultureHelper.cs             # Geçerli dil
-    │   └── PasswordHasher.cs            # PBKDF2 şifre hash'leme
-    │
-    ├── Models/ViewModels.cs             # Sayfa ViewModel'leri
-    ├── Settings/                        # DatabaseSettings
-    ├── Views/                           # Razor sayfaları
-    ├── wwwroot/                         # css / js / statik dosyalar
-    ├── appsettings.json
-    ├── Program.cs                       # Uygulama giriş noktası & DI
-    └── Travel.Web.csproj
-```
+| Rol | E-posta | Parola |
+| --- | --- | --- |
+| Admin | `admin@travelio.com` | `Admin123` |
+| Müşteri | `eylul@travelio.com` | `User123` |
 
 ---
 
-## 🎥 Ekran Görüntüleri
+<a id="endpoints"></a>
 
-### 1. Ana Sayfa
-![Ana Sayfa](screenshots/1.png)
+## Uç noktalar
 
-### 2. Tur Listeleme & Filtreleme
-![Tur Listeleme](screenshots/2.png)
+### Kullanıcı ve public işlemler
 
-### 3. Tur Detay & Rezervasyon
-![Tur Detay](screenshots/3.png)
+Oturum gerektiren işlemler için giriş yapılmalıdır.
 
-### 4. Profil Alanı
-![Profil](screenshots/4.png)
-
-### 5. Admin Dashboard
-![Dashboard](screenshots/5.png)
-
-### 6. Tur Yönetimi
-![Tur Yönetimi](screenshots/6.png)
-
-### 7. Rezervasyon Yönetimi & Rapor
-![Rezervasyonlar](screenshots/7.png)
-
----
-
-## 🧩 MongoDB Sorgu & Aggregation Örnekleri
-
-Proje kapsamında MongoDB Driver ile kullanılan başlıca teknikler:
-
-- **Filter Builders** - Arama, kategori, fiyat ve puan bazlı filtreleme
-- **Aggregation Pipeline** - Aylık rezervasyon sayıları, en çok rezervasyon yapılan tur, en yüksek gelirli tur
-- **$group & $sum** - İstatistiksel gruplama ve toplama
-- **Embedded Documents** - Tur tarihleri, itinerary ve galeri gömülü dokümanları
-- **Atomic Updates** - Rezervasyonda kontenjan artırma/azaltma
-- **Regex Search** - Başlık ve ülke üzerinde büyük/küçük harf duyarsız arama
-
----
-
-## 🛠️ Başlıca Endpoint'ler
-
-### Public
-- `GET  /` - Ana sayfa (popüler turlar, destinasyonlar, yorumlar)
-- `GET  /Tours` - Tur listesi (filtreli)
-- `GET  /Tours/Detail/{id}` - Tur detayı
-- `POST /Reservation/Create` - Rezervasyon oluştur
-- `POST /Comment/Create` - Yorum ekle
-- `POST /Question/Ask` - Soru sor
-- `POST /Favorite/Toggle` - Favori ekle/çıkar
-- `GET  /Profile` - Profil alanı
-- `GET  /Home/SetLanguage?culture=en` - Dil değiştir
+- `GET /` — Ana sayfa: popüler turlar, destinasyonlar, yorumlar
+- `GET /Tours` — Filtreli tur listesi
+- `GET /Tours/Detail/{id}` — Tur detayı
+- `POST /Reservation/Create` — Rezervasyon oluştur
+- `POST /Comment/Create` — Yorum ekle
+- `POST /Question/Ask` — Soru sor
+- `POST /Favorite/Toggle` — Favori ekle/çıkar
+- `GET /Profile` — Profil
+- `GET /Home/SetLanguage?culture=en` — Dil değiştir
 
 ### Admin
-- `GET  /Admin/Dashboard` - Dashboard & KPI
-- `GET  /Admin/Tour` - Tur yönetimi (CRUD)
-- `GET  /Admin/Reservation` - Rezervasyon yönetimi
-- `GET  /Admin/Question` - Soru yanıtlama
-- `GET  /Admin/Report/Excel?tourId={id}` - Excel katılımcı raporu
-- `GET  /Admin/Report/Pdf?tourId={id}` - PDF katılımcı raporu
+
+- `GET /Admin/Dashboard` — KPI ve grafikler
+- `GET /Admin/Tour` — Tur CRUD
+- `GET /Admin/Reservation` — Rezervasyon yönetimi
+- `GET /Admin/Question` — Soru yanıtlama
+- `GET /Admin/Report/Excel?tourId={id}` — Excel katılımcı raporu
+- `GET /Admin/Report/Pdf?tourId={id}` — PDF katılımcı raporu
 
 ---
 
-## 📝 Kod Örnekleri
+<a id="structure"></a>
 
-### Çok Dilli İçerik (LocalizedText)
+## Proje yapısı
+
+```text
+Travelio/
+├── Travel.Web/
+│   ├── Context/MongoDbContext.cs
+│   ├── Controllers/
+│   │   ├── HomeController.cs
+│   │   ├── ToursController.cs
+│   │   ├── AccountController.cs
+│   │   ├── ProfileController.cs
+│   │   ├── ReservationController.cs
+│   │   ├── CommentController.cs
+│   │   ├── QuestionController.cs
+│   │   └── FavoriteController.cs
+│   ├── Areas/Admin/
+│   │   ├── Controllers/
+│   │   │   ├── DashboardController.cs
+│   │   │   ├── TourController.cs
+│   │   │   ├── ReservationController.cs
+│   │   │   ├── QuestionController.cs
+│   │   │   ├── CategoryController.cs
+│   │   │   ├── DestinationController.cs
+│   │   │   └── ReportController.cs
+│   │   └── Views/
+│   ├── Entities/
+│   │   ├── Tour.cs, Reservation.cs, Category.cs, Destination.cs
+│   │   ├── User.cs, Comment.cs, Question.cs, Favorite.cs
+│   │   ├── Enums.cs
+│   │   └── Common/LocalizedText.cs
+│   ├── DTOs/
+│   ├── Services/
+│   │   ├── TourServices/ ReservationServices/ CommentServices/
+│   │   ├── QuestionServices/ FavoriteServices/ ReportServices/
+│   │   ├── CategoryServices/ DestinationServices/ UserServices/
+│   │   ├── BannerServices/ RouteServices/ SeedServices/
+│   │   └── Localization/
+│   ├── Validations/
+│   ├── Helpers/
+│   │   ├── ClaimsHelper.cs
+│   │   ├── CultureHelper.cs
+│   │   └── PasswordHasher.cs
+│   ├── Models/ViewModels.cs
+│   ├── Settings/
+│   ├── Views/
+│   ├── wwwroot/
+│   ├── appsettings.json
+│   ├── Program.cs
+│   └── Travel.Web.csproj
+├── screenshots/
+├── README.md
+└── README.en.md
+```
+
+---
+
+<a id="examples"></a>
+
+## Kod örnekleri
+
+### LocalizedText
+
+Gömülü TR/EN metinleri, diğer dil boşsa mevcut metne dönerek okuma.
 
 ```csharp
 public class LocalizedText
@@ -273,7 +306,9 @@ public class LocalizedText
 }
 ```
 
-### MongoDB Aggregation - En Çok Rezervasyon Yapılan Tur
+### En çok rezervasyon alan tur — Aggregation örneği
+
+Mevcut README’deki `TourId` tabanlı örnek aşağıda korunmuştur. Uygulamadaki güncel servis ise `TourTitle` üzerinden gruplar.
 
 ```csharp
 var pipeline = new[]
@@ -290,27 +325,25 @@ var pipeline = new[]
 
 ---
 
-## 🎓 Öğrenme Kaynakları
+<a id="takeaways"></a>
 
-Bu proje aşağıdaki konuları öğrenmek için harika bir kaynaktır:
+## Teknik kazanımlar
 
-- ✅ ASP.NET Core 8.0 MVC mimarisi ve Areas kullanımı
-- ✅ MongoDB & MongoDB.Driver - NoSQL veri modelleme ve embedded dokümanlar
-- ✅ MongoDB Aggregation Pipeline ile raporlama
-- ✅ Service/Repository katman ayrımı ve Dependency Injection
-- ✅ AutoMapper ile nesne eşleme
-- ✅ FluentValidation ile model doğrulama
-- ✅ Cookie tabanlı kimlik doğrulama ve rol bazlı yetkilendirme
-- ✅ ASP.NET Core Localization ile çok dilli uygulama
-- ✅ ClosedXML & QuestPDF ile Excel/PDF çıktısı üretme
-- ✅ Chart.js ile veri görselleştirme
+ASP.NET Core MVC ve Areas, MongoDB ve MongoDB.Driver, NoSQL doküman modelleme ve aggregation, servis arayüzleri ve DI, AutoMapper, FluentValidation, cookie authentication ve rol yetkilendirme, Localization, ClosedXML/QuestPDF raporları ve Chart.js veri görselleştirme.
 
 ---
 
-<div align="center">
+<a id="notes"></a>
 
-**⭐ Bu projeyi yararlı bulduysanız, lütfen star vermeyi unutmayın! ⭐**
+## Geliştirme notları
 
-Made with ❤️ using ASP.NET Core & MongoDB
+- Kontenjan kontrolünün güncelleme filtresine taşınması ve rezervasyon/iptal işlemlerinin tutarlılığının sağlanması.
+- Demo seed işleminin geliştirme ortamıyla sınırlandırılması.
+- Gelir raporlarında iptal durumlarının ve çok dilli gruplama anahtarlarının değerlendirilmesi.
+- İndeksler, sayfalama, otomatik testler ve CI/CD iyileştirmeleri.
 
-</div>
+Bu maddeler planlanan iyileştirmelerdir; tamamlanmış özellikler değildir.
+
+---
+
+**Geliştirici**: Cemre Eryılmaz · [GitHub](https://github.com/cemreeryilmaz) · [LinkedIn](https://www.linkedin.com/in/cemreeryilmaz/)
